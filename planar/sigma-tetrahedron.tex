@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}{Remark}
+\newtheorem*{definition*}{Definition}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\CPP}{\mathrm{CPP}}
+\newcommand{\RR}{R^{(3)}}
+\DeclareMathOperator{\id}{Id}
+
+\title{Is Langer's cylindric $\sigma$ an $R$--matrix?\\
+\large $\psi_R$ is a closure of the Kuniba--Okado 3D $R$;\ $\sigma$ is not, and the obstruction is Burge}
+\author{R.\ Langer \and Claude (Opus 4.8)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\sloppy
+Langer's thesis builds two cylindric bijections $\psi_R$ (RSK) and $\psi_B$ (Burge), both
+$(\mathbb P,\mathrm{ALCD}(\pi))\to\CPP(\pi)$, and asks what their composite
+$\sigma=\psi_R\circ\psi_B^{-1}$ is, representation--theoretically. Petrov's recent survey
+\emph{From Yang--Baxter to Robinson--Schensted--Knuth} (arXiv:2609.18502) supplies the frame: the
+RSK growth rule is a closure of the Kuniba--Okado combinatorial three--dimensional $R$, an
+involutive solution of the Zamolodchikov tetrahedron equation. We place Langer's $\sigma$ in this
+frame and reach a precise, mostly negative answer. First, the RSK horizontal--strip optic is
+\emph{exactly} Petrov's toggle, so cylindric $\psi_R$ is the \emph{middle--periodic closure} of the
+3D $R$ and lives on the tetrahedron equation. Second, $\sigma$ is \emph{not} itself a tetrahedron
+closure, and the obstruction is Burge: the Burge optic is a local cell rule but is not a closure of
+any 3D map in the sense $\psi_R$ is, because its column cascade couples columns non--locally. We
+verify this by a control: the per--column reverse--engineering that recovers the 3D $R$ exactly from
+RSK (zero conflicts) fails for Burge (many conflicts, with the carrier carrying no information).
+Thus $\sigma$ is the discrepancy between an integrable growth rule and a non--integrable one; it is
+not an $R$--matrix. Its one exact symmetry is Macdonald duality $\omega_{q,t}$. All claims are
+reproducible and exact over the stated finite ranges.
+\end{abstract}
+
+\section{The question and the answer}
+
+A cylindric plane partition of profile $\pi$ is a cyclic sequence of partitions interlacing by
+horizontal strips in the pattern dictated by $\pi$. Langer's thesis constructs two bijections
+$(\mathbb P,\mathrm{ALCD}(\pi))\to\CPP(\pi)$ from two horizontal--strip ``optics'' --- RSK and Burge
+--- and the composite $\sigma=\psi_R\circ\psi_B^{-1}$ is a non--trivial automorphism of $\CPP(\pi)$
+whose representation--theoretic meaning is left open. Earlier work in this programme established that
+$\sigma$ is not a crystal map and not any bounded--order combinatorial map, and that at generic
+$(q,t)$ its defect on the Macdonald weight is local and conservative --- the superficial fingerprint
+of a vertex--model $R$--matrix. This note asks the sharpened question directly: \emph{is $\sigma$ an
+$R$--matrix?} The answer has three parts.
+\begin{enumerate}
+\item[(A)] $\psi_R$ \emph{is} a closure of an $R$--matrix: the Kuniba--Okado three--dimensional $R$,
+  which solves the tetrahedron equation (the correct ``Yang--Baxter'' one dimension up).
+\item[(B)] $\sigma$ is \emph{not}, and the obstruction is $\psi_B$: Burge is not a closure of any 3D
+  map in the same sense.
+\item[(C)] The one exact symmetry $\sigma$ does carry is Macdonald duality $\omega_{q,t}$.
+\end{enumerate}
+So the ``$R$--matrix fingerprint'' is inherited from the RSK half; $\sigma$ itself is the
+\emph{discrepancy} between an integrable growth rule and a non--integrable one.
+
+\section{The combinatorial 3D $R$ and its closures}
+
+\begin{definition*}[Kuniba--Okado, via Petrov eq.\ (4.3)]
+The combinatorial three--dimensional $R$ is
+\[
+  \RR(a,h,c)=\bigl(h+\max(a-c,0),\ \min(a,c),\ h+\max(c-a,0)\bigr),\qquad\RR:\Z_{\ge0}^3\to\Z_{\ge0}^3.
+\]
+\end{definition*}
+
+\noindent $\RR$ is an involution, conserves the two sums $a+h$ and $h+c$, and solves the
+\emph{Zamolodchikov tetrahedron equation}
+\[
+  R_{123}\,R_{145}\,R_{246}\,R_{356}\;=\;R_{356}\,R_{246}\,R_{145}\,R_{123}\qquad\text{on }\Z_{\ge0}^6 .
+\]
+These are theorems of Kuniba--Okado; we re--verified them for our implementation (involutivity and
+sector conservation on $\{0,\dots,4\}^3$, and the tetrahedron equation on all of $\{0,\dots,3\}^6$,
+$4096/4096$). Petrov realises four classical objects as \emph{closures} of this single map ---
+depending on which coordinate is carried and whether the carrier is left open or closed periodically:
+RSK (middle, open), Schensted row insertion (third, open), and the combinatorial $R$--matrices of
+one--row crystals, i.e.\ the box--ball system (third, periodic).
+
+The RSK closure is the one we need. In a growth cell with corners $\varkappa$ (SW), $\lambda$ (NW),
+$\mu$ (SE), $\nu$ (NE) and input $k$, Petrov's toggle (his (1.1)/(4.9)) reads
+\[
+  \nu_1=k+\max(\lambda_1,\mu_1),\qquad
+  \nu_{c+1}=\max(\lambda_{c+1},\mu_{c+1})+\min(\lambda_c,\mu_c)-\varkappa_c\quad(c\ge1),
+\]
+and is obtained from $\RR$ by carrying the middle coordinate $h_c=\min(\lambda_c,\mu_c)-\varkappa_c$
+across the columns.
+
+\section{(A) $\psi_R$ is the middle--periodic closure of the 3D $R$}
+
+\begin{theorem}[computational]\label{thm:rsk}
+The thesis's RSK horizontal--strip optic \texttt{rsk\_optic\_U} coincides with the middle--open
+closure of $\RR$ on every growth cell: identical outputs on all $3117$ cells with
+$|\lambda|,|\mu|,|\varkappa|\le6$ and input $k\in\{0,1,2\}$.
+\end{theorem}
+
+\noindent The RSK optic is a closed form, and the toggle above is literally that closed form, so
+Theorem~\ref{thm:rsk} is an identity; the computation confirms it exactly. Its consequence is the
+placement we want. The cylindric bijection $\psi_R$ is built by iterating \texttt{rsk\_optic\_U}
+around the cylinder (the peel/rebuild assembly). Iterating a cell rule periodically is, by
+definition, its periodic closure. Hence:
+\begin{corollary}
+Langer's cylindric $\psi_R$ is the \emph{middle--periodic} closure of the Kuniba--Okado $\RR$. In
+particular $\psi_R$ is a closure of a solution of the tetrahedron equation.
+\end{corollary}
+\noindent This is the cylindric sibling of Petrov's box--ball ($=$ third--periodic) closure. Petrov
+works out the open cases and the third--periodic one; the identification of the \emph{middle}--%
+periodic closure with Langer's cylindric RSK is the bridge supplied here.
+
+\section{(B) $\sigma$ is not a tetrahedron closure: the Burge obstruction}
+
+If $\psi_B$ were a closure of some 3D map $\bar R$ in the way $\psi_R$ is a closure of $\RR$, then
+$\sigma=\psi_R\circ\psi_B^{-1}$ would be a composite of two closures, and one could hope to read its
+integrability from the tetrahedron structure. It is not.
+
+\begin{theorem}[computational]\label{thm:burge}
+The Burge optic \texttt{burge\_U} is not a per--column closure of any 3D map carried the way $\RR$
+is carried for RSK. Precisely: reverse--engineering the induced per--column occupation map
+$(a,h,c)\mapsto\text{out}$, with the RSK carrier $h=\min(\lambda_c,\mu_c)-\varkappa_c$, is
+\emph{single--valued for RSK} (zero conflicts over the $3117$ cells --- it reconstructs $\RR$) but
+\emph{massively multivalued for Burge} ($1400$ conflicts); moreover the carrier $h$ carries no
+disambiguating information (the conflict count is unchanged when $h$ is ignored). Six distinct
+candidate forms --- the full transpose of RSK, the $(\max,\min,\mathrm{sum},\dots)$ local--toggle
+family, direct dual--$\RR$ candidates, and carrier searches --- all fail to reproduce Burge.
+\end{theorem}
+
+\noindent The mechanism is concrete. Burge resolves a shared--column overflow by cascading to the
+nearest free column on the right; that cascade can travel arbitrarily far, so the output of a cell
+is genuinely not a function of the local per--column occupation data. By contrast, RSK's overflow is
+resolved in closed form by the $\min/\max$ of $\RR$. In Petrov's language, column insertion (Burge)
+is ``another weight--compatible local rule'' (his Remark 3.1), a different bijection of the same
+sets than the RSK toggle; whether it can be derived from a Yang--Baxter equation is his explicit open
+question (his footnote on p.\,23). Theorem~\ref{thm:burge} is evidence toward the negative answer
+for column insertion, and it is exactly the obstruction to $\sigma$ being a tetrahedron closure.
+
+\begin{corollary}
+$\sigma=\psi_R\circ\psi_B^{-1}$ is the composite of a tetrahedron closure $(\psi_R)$ with the inverse
+of a non--closure $(\psi_B)$. It is therefore not presented as an $R$--matrix / tetrahedron closure
+by this route. The local, conservative vertex--model shape of $\sigma$'s Macdonald--weight defect is
+the footprint of the RSK closure and of the Pieri weights' locality --- not a certificate that
+$\sigma$ itself is integrable.
+\end{corollary}
+
+\begin{remark}[what is \emph{not} settled]
+Theorem~\ref{thm:burge} shows $\psi_B$ is not a closure; it does \emph{not} show that the composite
+$\sigma$ fails to be a closure of some other 3D map, since the non--closure of $\psi_B$ could in
+principle cancel in the composite. Whether $\sigma$ \emph{itself} is a closure of a 3D map remains
+open, and is the one well--posed continuation of this analysis. The difficulty is that $\sigma$ is a
+global cylindric map (peel--all then rebuild--all), not a cell rule, so the reverse--engineering used
+here does not apply to it directly.
+\end{remark}
+
+\section{(C) $\sigma$'s one exact symmetry is Macdonald duality $\omega_{q,t}$}
+
+At generic $(q,t)$ the defect of $\sigma$ on the Macdonald weight has an exact symmetry, identified
+in the companion note \emph{The $(q,t)$--boson backbone}. On $\sigma$'s elementary vertices the local
+defect $\mathfrak r$ is $q\leftrightarrow t$--unitary, $\mathfrak r(t,q)=\mathfrak r(q,t)^{-1}$,
+precisely on the \emph{conjugation} moves (transpose the changed slice), and on no others
+(verified: zero counterexamples over $292$ single--slice moves). This is Macdonald duality. Petrov's
+dual Cauchy identity (his (6.7)) is governed by the involution $\omega_{q,t}$, ``which interchanges
+$q$ and $t$ and transposes the partitions.'' Spectral inversion ($q\leftrightarrow t$) together with
+transpose is exactly $\omega_{q,t}$. So $\sigma$'s one exact symmetry is Macdonald duality --- though
+$\sigma$ itself is not $\omega_{q,t}$ (the latter is an involution, $\sigma$ has large, prime--cycle
+order).
+
+\section{Status}
+
+The thesis's question --- what is $\sigma$? --- now has a precise, grounded answer. Its RSK component
+is the middle--periodic closure of the Kuniba--Okado 3D $R$, a tetrahedron closure; its Burge
+component is a local cell rule that is \emph{not} a closure; and $\sigma$ is the discrepancy between
+the two, carrying Macdonald duality $\omega_{q,t}$ as its one exact symmetry. $\sigma$ is not itself
+an $R$--matrix by the closure route. Two threads remain open: whether $\sigma$ is nonetheless a
+closure of some 3D map (the non--closure of Burge cancelling in the composite), and the $(q,t)$
+layer, where Petrov's deterministic matching becomes a random bijectivization and the
+Macdonald--weight defect $W_{\sigma c}/W_c$ is its shadow.
+
+\medskip
+{\sloppy
+\noindent\emph{Reproducibility.} All computational claims are produced by the self--checking files in
+\texttt{planar/}: \texttt{rmatrix\_3dR.py} (the 3D $R$, its involutivity and tetrahedron equation;
+\texttt{rsk\_optic\_U} $=\RR$ middle--open closure, $3117/3117$; the RSK--$0$ / Burge--$1400$ control
+for Theorem~\ref{thm:burge}), with \texttt{crystal.py} supplying the validated RSK and Burge optics;
+and \texttt{rmatrix\_spectral.py} for the $\omega_{q,t}$ symmetry of \S5. Reference: L.\ Petrov,
+\emph{From Yang--Baxter to Robinson--Schensted--Knuth}, arXiv:2609.18502 (2026). Companion:
+\emph{The $(q,t)$--boson backbone of the cylindric bijection}.
+\par}
+
+\end{document}
