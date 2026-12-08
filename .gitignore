@@ -10,3 +10,6 @@ __pycache__/
 !hecke/*_*.out
 !hecke/why13_*.out
 *.synctex.gz
+
+# Third-party reference PDFs (see planar/refs/README.md) — do not redistribute
+planar/refs/*.pdf

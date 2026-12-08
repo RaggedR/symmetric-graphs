@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\definecolor{accent}{HTML}{2E4A6B}
+\definecolor{boxbg}{HTML}{F1F3F6}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection.}{0.6em}{}
+\DeclareMathOperator{\CPP}{CPP}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}{Remark}
+
+\newsavebox{\kb}
+\newenvironment{keybox}
+  {\par\vspace{0.6em}\begin{lrbox}{\kb}\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\small\vspace{0.3em}}
+  {\vspace{0.3em}\end{minipage}\end{lrbox}\noindent\colorbox{boxbg}{\usebox{\kb}}\par\vspace{0.6em}}
+
+\title{\vspace{-1.5cm}\textbf{The period-sum of the cylindric hook-product is $mn+1$}\\[0.3em]
+\large a one-line corollary of the Schur--Borodin identity, refined}
+\author{\normalsize Robin Langer \& Claude}
+\date{\today}
+
+\begin{document}
+\maketitle
+\vspace{-1.1em}
+
+\begin{keybox}
+\noindent\textbf{What this is.} The computation in \texttt{cyl-trace.pdf}
+observed that the cylindric generating function $\sum_{\CPP(\pi)} z^{|\mathfrak
+c|}$, written as an infinite product $\prod_k (1-z^k)^{-c_k}$, has exponents
+$c_k$ periodic in $k \bmod T$, with period-sum $mn+1$. This note proves it, by
+reading the exponents straight off the Schur--Borodin identity of the thesis
+(Ch.~3, eq.~(borodin)). The refined per-residue formula comes out for free, and
+$mn+1$ is its corollary.
+\end{keybox}
+
+\section{Setup}
+
+Fix a profile $\pi\in\{0,1\}^T$ on positions $0,1,\dots,T-1$, with $m$ ones and
+$n$ zeros, $m+n=T$. A cylindric plane partition of profile $\pi$ is a closed
+sequence $(\mu^0,\dots,\mu^T)$, $\mu^0=\mu^T$, with $\mu^k/\mu^{k-1}$ a
+horizontal strip when $\pi_k=1$ and $\mu^{k-1}/\mu^k$ one when $\pi_k=0$; its
+weight is $|\mathfrak c|=\sum_{k=1}^T|\mu^k|$. The generating function is an
+infinite product in its own right --- write
+\[
+  Z_\pi(z) \;=\; \sum_{\mathfrak c\in\CPP(\pi)} z^{|\mathfrak c|}
+  \;=\; \prod_{k\ge 1}\,(1-z^k)^{-c_k},
+  \qquad c_k\in\mathbb{Z}_{\ge0}.
+\]
+The thesis (Ch.~3, eq.~(borodin)) evaluates the left side:
+\[
+  Z_\pi(z) \;=\; \prod_{n\ge 0}\!\left(
+    \frac{1}{1-z^{(n+1)T}}
+    \prod_{\substack{i<j\\ \pi_i>\pi_j}}\frac{1}{1-z^{\,j-i+nT}}
+    \prod_{\substack{i>j\\ \pi_i>\pi_j}}\frac{1}{1-z^{\,j-i+(n+1)T}}
+  \right).
+  \tag{B}
+\]
+Here $\pi_i>\pi_j$ means $\pi_i=1,\ \pi_j=0$.
+
+\section{The exponents, read off}
+
+\begin{proposition}[refined period formula]
+\label{prop:refined}
+For $r\in\{0,1,\dots,T-1\}$ put
+\[
+  N_r \;=\; \#\bigl\{(i,j)\ :\ \pi_i=1,\ \pi_j=0,\ (j-i)\equiv r \!\!\pmod T\bigr\}.
+\]
+Then $N_0=0$ and, for every $k\ge1$,
+\[
+  c_k \;=\; N_{\,k\bmod T} \;+\; [\,k\equiv 0 \!\!\pmod T\,].
+\]
+In particular the exponents are exactly periodic in $k\bmod T$, with no
+small-$k$ corrections.
+\end{proposition}
+
+\begin{proof}
+Every factor in (B) is of the form $(1-z^{a})^{-1}$ and so contributes exactly
+$+1$ to $c_{a}$. Collect the three kinds.
+
+\emph{Core.} $\prod_{n\ge0}(1-z^{(n+1)T})^{-1}$ has $a=(n+1)T$, i.e.\ $a$ runs
+through all positive multiples of $T$. It adds $+1$ to $c_a$ for every
+$a\equiv0\pmod T$. This is the term $[\,k\equiv0\,]$.
+
+\emph{Pairs $i<j$.} Fix a pair with $\pi_i=1,\pi_j=0$ and set $d=j-i$; since
+$0\le i<j\le T-1$ we have $d\in\{1,\dots,T-1\}$. The factor
+$\prod_{n\ge0}(1-z^{d+nT})^{-1}$ adds $+1$ to $c_a$ for every $a\equiv
+d\pmod T$ with $a\ge d$. As $d\le T-1$, the smallest such $a$ is $d$ itself, so
+in fact for \emph{every} $a\equiv d\pmod T$, $a\ge1$.
+
+\emph{Pairs $i>j$.} Fix a pair with $\pi_i=1,\pi_j=0$ and set $e=j-i\in
+\{-(T-1),\dots,-1\}$. The factor $\prod_{n\ge0}(1-z^{e+(n+1)T})^{-1}$ has
+smallest exponent $e+T\in\{1,\dots,T-1\}$, and $e+T\equiv j-i\pmod T$. It adds
+$+1$ to $c_a$ for every $a\equiv (j-i)\pmod T$, $a\ge1$.
+
+In both pair cases the contribution is $+1$ to the residue class $(j-i)\bmod T$,
+reaching every $k\ge1$ of that class. Summing over all ordered pairs
+$(i,j)$ with $\pi_i=1,\pi_j=0$ gives $N_r$ to residue $r$, for each
+$r\in\{1,\dots,T-1\}$. No pair lands in residue $0$ (a $1$ and a $0$ sit at
+distinct positions, so $j-i\not\equiv0$), whence $N_0=0$ and residue $0$
+receives only the core's $+1$. Adding the core to the pairs gives the stated
+$c_k$.
+\end{proof}
+
+\begin{corollary}[period-sum]
+\label{cor:sum}
+$\displaystyle \sum_{r=0}^{T-1} c_r \;=\; mn+1.$
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:refined}, $\sum_r c_r = \sum_r N_r + 1$. Each ordered
+pair $(i,j)$ with $\pi_i=1,\pi_j=0$ is counted once, in residue $(j-i)\bmod T$;
+there are $m\cdot n$ such pairs. Hence $\sum_r N_r = mn$ and $\sum_r c_r=mn+1$.
+\end{proof}
+
+\section{Reading the result}
+
+\begin{remark}[what the two summands are]
+The $mn$ is the number of ways to pair a $1$ with a $0$; the $+1$ is the core
+$1/(z^T;z^T)_\infty$ --- the single degree of freedom that the cylinder's own
+loop contributes, independent of the profile. It is the same global cycle that
+appeared as the torus's extra ``$+1$'' in the tiling toy (\texttt{two-dim-%
+equations.pdf}): on the plane it is invisible, on the closed surface it is one
+new generator.
+\end{remark}
+
+\begin{remark}[the sum is rearrangement-invariant; the pattern is not]
+$mn$ depends only on the \emph{number} of ones and zeros, so
+Corollary~\ref{cor:sum} is invariant under any rearrangement of the profile.
+The individual $c_r$ are not: they record the \emph{cyclic distances}
+$(j-i)\bmod T$, which the arrangement controls. For $\pi=1010$ every $1$--$0$
+distance is odd, so the even residue class is empty ($c_2=0$) and the four
+pairs pile onto the odd classes, giving $[c_1,c_2,c_3,c_0]=[2,0,2,1]$ --- while
+$\pi=1100$ spreads them as $[1,2,1,1]$. Same sum $5=2\cdot2+1$, different
+fingerprints.
+\end{remark}
+
+\begin{remark}[Macdonald robustness]
+In the $(q,t)$-Borodin identity (thesis Ch.~4, Thm.~(qt-borodin)) each pair
+factor is not $1/(1-z^a)$ but a ratio $(tz^a;q)_\infty/(z^a;q)_\infty$, and the
+core is $1/(z^T;z^T)_\infty$ unchanged. The \emph{count} of factors --- one per
+$1$--$0$ pair, plus one core --- is therefore $mn+1$ in full Macdonald
+generality; Corollary~\ref{cor:sum} is its $q=t$ exponent-sum shadow, where each
+ratio collapses to a single $1/(1-z^a)$.
+\end{remark}
+
+\vfill
+\noindent\footnotesize\textit{The refined formula of
+Proposition~\ref{prop:refined} is checked against the Euler-factored trace for
+every profile in \texttt{cylindric.py} (Part D): measured $c_k$ equals
+predicted $N_{k\bmod T}+[k\equiv0]$ throughout.}
+
+\end{document}

@@ -1,0 +1,124 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\definecolor{accent}{HTML}{2E4A6B}
+\definecolor{boxbg}{HTML}{F1F3F6}
+\definecolor{warnbg}{HTML}{F6F1F1}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection.}{0.6em}{}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\CPP}{CPP}
+
+\newsavebox{\kb}
+\newenvironment{keybox}
+  {\par\vspace{0.6em}\begin{lrbox}{\kb}\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\small\vspace{0.3em}}
+  {\vspace{0.3em}\end{minipage}\end{lrbox}\noindent\colorbox{boxbg}{\usebox{\kb}}\par\vspace{0.6em}}
+\newsavebox{\wb}
+\newenvironment{warnbox}
+  {\par\vspace{0.6em}\begin{lrbox}{\wb}\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\small\vspace{0.3em}}
+  {\vspace{0.3em}\end{minipage}\end{lrbox}\noindent\colorbox{warnbg}{\usebox{\wb}}\par\vspace{0.6em}}
+
+\input{cyl_results.tex}
+
+\title{\vspace{-1.5cm}\textbf{The cylindric bijection is a transfer-matrix trace}\\[0.3em]
+\large Borodin, decategorified, computed}
+\author{\normalsize Robin Langer \& Claude}
+\date{\today}
+
+\begin{document}
+\maketitle
+\vspace{-1.1em}
+
+\begin{keybox}
+\noindent\textbf{What this is.} A computational companion to
+\texttt{cylindric-container.tex}. That note proved the cylindric bijection
+$\psi_\pi$ is the \emph{traced composite} of one fixed optic, and named its
+decategorification: single face $\to [p_1^\ast,p_1]=1$, closed composite $\to$
+Borodin. Here that trace is \emph{executed}. The same transfer-matrix / trace
+machine that counted torus tilings in \texttt{two-dim-equations.tex} is run with
+the Fomin horizontal-strip optic as its tile, and the output is checked to be
+Borodin's hook-product. All numbers below are emitted by \texttt{cylindric.py}.
+\end{keybox}
+
+\section{The claim, as an equation to be checked}
+
+For a profile $\pi\in\{0,1\}^T$, a cylindric plane partition is a closed
+sequence $(\mu^0,\dots,\mu^T)$, $\mu^0=\mu^T$, with $\mu^k/\mu^{k-1}$ a
+horizontal strip when $\pi_k=1$ and $\mu^{k-1}/\mu^k$ one when $\pi_k=0$; its
+weight is $|\mu^1|+\cdots+|\mu^T|$. The container note's decategorified identity
+is
+\[
+  \sum_{\mathfrak c\in\CPP(\pi)} q^{|\mathfrak c|}
+  \;=\;
+  \tr\bigl(M_1 M_2\cdots M_T\bigr),
+\]
+where $M_k$ is the horizontal-strip adjacency on partitions for the letter
+$\pi_k$, graded by $q^{|\mu^k|}$. The trace is the cyclic closure
+$\mu^0=\mu^T$; cyclic invariance $\tr(AB)=\tr(BA)$ is the rotation operator
+$\sigma$. We test three consequences.
+
+\section{Three checks}
+
+\paragraph{A. One face is the canonical commutation relation.}
+On Young's lattice, with $p_1$ adding a box and $p_1^\ast$ removing one,
+\[
+  [\,p_1^\ast,\,p_1\,]\;=\;\mathrm{Id}
+\]
+holds exactly on the interior of every truncation tested (size $\le 4,6,8$).
+This is the decategorification of a single optic.
+
+\paragraph{B. The trace is the count.}
+For every profile tested, $\tr(M_1\cdots M_T)$ equals an independent direct
+enumeration of $\CPP(\pi)$, coefficient by coefficient. The transfer-matrix
+trace \emph{is} the cylindric generating function --- the bijection, one
+categorical level down.
+
+\paragraph{C. The trace is an infinite hook-product, periodic mod $T$.}
+Each series factors as $\prod_{k\ge1}(1-q^k)^{-c_k}$ with the $c_k$
+non-negative integers depending only on $k \bmod T$. A generic transfer matrix
+does not factor at all; that these do is Borodin's theorem. The residue
+patterns $[c_1,\dots,c_T]$:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{llc}
+\toprule
+profile $\pi$ & residue pattern & $\sum = mn+1$ \\
+\midrule
+$10$       & $\patTenOne$       & $2$ \\
+$1100$     & $\patTwoTwo$       & $5$ \\
+$111000$   & $\patThreeThree$   & $10$ \\
+$1010$     & $\patAlt$          & $5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Two things survive every profile we tried. The sum over one period is
+$mn+1$, where $m,n$ count the ones and zeros: $mn$ is the number of profile
+inversions (the $1$-before-$0$ pairs), and the $+1$ is the $1/(q^T;q^T)_\infty$
+core --- the single global cycle that only closes on the cylinder, the same
+$+1$ that gave the torus its extra degree of freedom in the tiling toy. And the
+sum is \emph{all} that is rearrangement-invariant: $1100$ and $1010$ share
+$m=n=2$ and the period-sum $5$, but their patterns differ --- $\patTwoTwo$
+versus $\patAlt$, the latter carrying a vanishing exponent because
+$1010=(10)^2$ has period-$2$ substructure the trace detects.
+
+\begin{warnbox}
+\noindent\textbf{What this is not.} This is the $q=1$ shadow, decategorified.
+It confirms the bottom-left cell of the organising square (Borodin) is a trace
+identity, exactly as \texttt{cylindric-container.tex} claims. It does
+\emph{not} construct the $\mathbb{F}_q$ atom $\mathcal{O}_q$, and it does not
+formalise the categorical trace --- the two live gaps of the Claude Conjecture
+(\texttt{claude-conjecture.tex}, \S4). What it adds is executable evidence that
+the object on the far side of those gaps behaves, at $q=1$, precisely as a
+traced optic should.
+\end{warnbox}
+
+\vfill
+\noindent\footnotesize\textit{Run \texttt{python3 cylindric.py}. Patterns above
+are read from its emitted \texttt{cyl\_results.tex}; checks A and B print
+\texttt{True} across all profiles.}
+
+\end{document}

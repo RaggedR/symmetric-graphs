@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, decorations.pathreplacing, calc}
+\usepackage{xcolor}
+\definecolor{accent}{RGB}{200,40,60}
+\definecolor{accentb}{RGB}{30,90,200}
+
+\input{results.tex}
+
+\title{\vspace{-2em}Two--Dimensional Equations\\[0.3em]
+\large The free planar language on a four--port tile}
+\author{}
+\date{}
+
+
+\begin{document}
+\maketitle
+\vspace{-3em}
+
+\section*{From a line to a plane}
+
+A binary operator $x \cdot y$ lives on a \emph{line}. The only reason
+$a \cdot b \cdot c$ needs no brackets is \emph{associativity} --- a
+one--dimensional coherence law that keeps a \emph{row} legible. Infix notation
+is not fundamental. It is the shadow of the fact that writing is a line, and
+the line has exactly one law.
+
+Allow an operator four ports and it leaves the line:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+  \node[draw, rounded corners, minimum size=1.1cm, line width=1pt] (A) at (0,0) {$A$};
+  \node[left=0.9cm of A]  (x) {$x$};
+  \node[right=0.9cm of A] (y) {$y$};
+  \node[above=0.7cm of A] (z) {$z$};
+  \node[below=0.7cm of A] (w) {$w$};
+  \draw[accentb, line width=1.2pt, -{Stealth[length=2mm]}] (x) -- (A);
+  \draw[accentb, line width=1.2pt, -{Stealth[length=2mm]}] (A) -- (y);
+  \draw[accent,  line width=1.2pt, -{Stealth[length=2mm]}] (z) -- (A);
+  \draw[accent,  line width=1.2pt, -{Stealth[length=2mm]}] (A) -- (w);
+  \node[font=\footnotesize, gray] at (2.6,0) {west / east: one axis};
+  \node[font=\footnotesize, gray] at (2.6,-0.35) {north / south: the other};
+\end{tikzpicture}
+\end{center}
+
+\noindent A \emph{grid} of such tiles now needs a \emph{two}--dimensional
+coherence law. Gluing left--to--right ($\circ$, east--west) and top--to--bottom
+($\otimes$, north--south) must agree:
+\[
+  (a \otimes b)\circ(c \otimes d) \;=\; (a \circ c)\otimes(b \circ d)
+  \qquad\text{(the interchange law).}
+\]
+This is exactly what makes the block below read the same whether you compose
+its rows first or its columns first.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1, every node/.style={font=\small}]
+  % 2x2 grid of labelled tiles
+  \foreach \c/\x in {0/0, 1/1.4} {
+    \foreach \r/\y in {0/1.4, 1/0} {
+      \node[draw, minimum size=1.1cm, line width=0.8pt] at (\x,\y) {};
+    }
+  }
+  \node at (0,1.4) {$a$};  \node at (1.4,1.4) {$b$};
+  \node at (0,0)   {$c$};  \node at (1.4,0)   {$d$};
+  \draw[decorate, decoration={brace, amplitude=5pt}, accentb]
+        (-0.75,2.0) -- (2.15,2.0) node[midway, above=5pt]{compose rows ($\circ$) then stack ($\otimes$)};
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}, accent]
+        (-0.75,-0.65) -- (2.15,-0.65) node[midway, below=5pt]{stack columns ($\otimes$) then join ($\circ$)};
+\end{tikzpicture}
+\end{center}
+
+\section*{The trap: untyped $2$D collapses to $1$D}
+
+If both directions act on the \emph{same untyped scalars}, interchange is fatal.
+\textbf{Eckmann--Hilton:} two unital operations satisfying it must
+\emph{coincide} and be \emph{commutative}. A fully computational witness
+(\texttt{planar.py}, Part A): over all $n\le 3$ element sets we searched every
+pair of unital operations. For $n=3$ there are $\ehThreeOps$ unital operations
+and $\ehThreePairs$ interchange--compatible pairs --- and the number with
+$\circ \neq \otimes$ is
+\[
+  \boxed{\ehThreeDistinct}.
+\]
+Every survivor is commutative. A genuinely two--dimensional scalar equation does
+not exist: it folds back onto the line. \emph{To stay in the plane you must
+type the directions} --- north--south must mean something different from
+east--west.
+
+\section*{The escape: typed tiles}
+
+Give the edges \emph{colours} and the plane comes back to life. Take the
+\emph{parity tile}: colours $\{0,1\}$, a tile $(W,E,N,S)$ legal iff
+$W{+}E{+}N{+}S$ is even. There are $\parityTiles$ such tiles. A legal picture is
+a grid whose touching edges match. Here is one $3\times 4$ tiling that
+\texttt{planar.py} found (thick red $=$ colour $1$, thin grey $=$ colour $0$):
+
+\begin{center}
+\input{generated_tiling.tex}
+\end{center}
+
+\noindent Three independent counts --- direct backtracking, the row transfer
+matrix, and the column transfer matrix --- \emph{agree} on the number of
+tilings for every grid size tested. That agreement \emph{is} the interchange
+law, made numerical. And the counts are all powers of two, because parity is a
+$\mathbb{F}_2$ constraint and the tilings form an affine space over
+$\mathbb{F}_2$:
+\[
+  \#\{\text{plane } m\times n\} = 2^{\,mn+m+n},\quad
+  \#\{\text{cylinder}\} = 2^{\,n(m+1)},\quad
+  \#\{\text{torus}\} = 2^{\,mn+1}.
+\]
+All three confirmed by computation. The untyped control (one colour) gives $1$
+tiling always --- the collapse, visible inside the tiling language itself.
+
+\section*{The affine direction}
+
+Gluing the grid left--to--right wraps it onto a \emph{cylinder}. This is the
+\emph{cylindric} (affine) direction --- the native home of a cylindric
+bijection. Gluing both directions gives a \emph{torus}, counted by a
+\emph{trace}:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\footnotesize}]
+  % cylinder: a 3-wide strip with wrap arrows
+  \begin{scope}
+    \foreach \x in {0,1,2} {
+      \foreach \y in {0,1,2} {
+        \draw[black!40, line width=0.7pt] (\x,\y) rectangle (\x+1,\y+1);
+      }
+    }
+    \draw[accent, line width=1.2pt, -{Stealth[length=2mm]}]
+      (3.15,1.5) to[out=30,in=150] (-.15,1.5);
+    \node[accent] at (1.5,3.6) {glue E $\to$ W};
+    \node at (1.5,-0.6) {\textbf{cylinder} $=\; \mathbf{2^{n(m+1)}}$ \;(here $\cylThree$)};
+  \end{scope}
+  % torus
+  \begin{scope}[xshift=6.5cm]
+    \foreach \x in {0,1,2} {
+      \foreach \y in {0,1,2} {
+        \draw[black!40, line width=0.7pt] (\x,\y) rectangle (\x+1,\y+1);
+      }
+    }
+    \draw[accent, line width=1.1pt, -{Stealth[length=2mm]}]
+      (3.15,1.5) to[out=30,in=150] (-.15,1.5);
+    \draw[accentb, line width=1.1pt, -{Stealth[length=2mm]}]
+      (1.5,-.15) to[out=-60,in=60] (1.5,3.15);
+    \node[accent]  at (1.5,3.6) {glue E $\to$ W};
+    \node[accentb] at (4.1,1.5) {glue S $\to$ N};
+    \node at (1.5,-0.6) {\textbf{torus} $=\; \mathrm{tr}\,V^{m} = \mathbf{2^{mn+1}}$ \;(here $\torusThree$)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\noindent The torus exponent carries a $+1$ the plane and cylinder do not: the
+single global parity cycle that only closes up when \emph{both} ends are glued.
+A first Betti number, falling out of a tiling count. That extra cycle is the
+kind of invisible invariant the cylindric / affine setting exists to see ---
+and the reason the vertical direction, once wrapped, is where the interesting
+grading lives.
+
+\vfill
+\noindent\footnotesize\textit{All boxed numbers and the tiling above are emitted
+by \texttt{planar.py}; this document quotes nothing by hand.}
+
+\end{document}
