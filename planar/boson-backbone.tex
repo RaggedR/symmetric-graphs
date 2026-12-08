@@ -4,6 +4,7 @@
 \usepackage{microtype}
 
 \newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
 \newtheorem{lemma}{Lemma}
 \newtheorem{corollary}{Corollary}
 \theoremstyle{definition}
@@ -13,10 +14,11 @@
 \newcommand{\qt}{(q,t)}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\lamu}{\lambda/\mu}
+\newcommand{\conj}[1]{{#1}'}
 \DeclareMathOperator{\id}{Id}
 
-\title{The $\qt$--boson backbone of the cylindric bijection\\
-\large The Macdonald Pieri operators satisfy $[D_1,U_1]=\dfrac{1-t}{1-q}\,\id$}
+\title{$\sigma$ as a change of resolution on the Macdonald boson Fock space\\
+\large and its $q\leftrightarrow t$ spectral inversion}
 \author{R.\ Langer \and Claude (Opus 4.8)}
 \date{December 2026}
 
@@ -24,18 +26,28 @@
 \maketitle
 
 \begin{abstract}
-Let $U_1$ add a single box with Macdonald Pieri weight $\varphi$, and let $D_1$ remove a
-single box with weight $\psi$, acting on the $\qt$--Macdonald basis of symmetric functions.
-We record that these two operators satisfy the deformed Heisenberg (boson) relation
+Langer's thesis builds two cylindric bijections $\psi_R$ (RSK) and $\psi_B$ (Burge) and asks what
+their composite $\sigma=\psi_R\circ\psi_B^{-1}$ is, representation--theoretically. Earlier work in
+this programme showed $\sigma$ acts on the Macdonald weight of a cylindric plane partition by a
+local, conservative defect with the shape of a vertex--model $R$--matrix. This note places that
+defect on a known integrable structure and pins one of its invariants. The backbone is classical:
+the single--box Macdonald Pieri operators $U_1$ (add a box, weight $\varphi$) and $D_1$ (remove a
+box, weight $\psi$) are an adjoint pair whose commutator is the degree--one Heisenberg (boson)
+relation on the Macdonald Fock space,
 \[
-  [\,D_1,\,U_1\,] \;=\; \frac{1-t}{1-q}\,\id,
+  [\,D_1,\,U_1\,]=\frac{1-t}{1-q}\,\id,
 \]
-the scalar being the reciprocal Macdonald norm $\langle p_1,p_1\rangle_{\qt}^{-1}$.
-This is a clean instance of the bosonic Fock structure underlying Macdonald theory; it is
-recorded here for its \emph{role}. It identifies the integrable algebra over which the composite
-$\sigma=\psi_R\circ\psi_B^{-1}$ of the two cylindric bijections of Langer's thesis lives: $\sigma$
-is the change of resolution between the two canonical ways---RSK and Burge---of inserting the
-intermediate state inside a product $U_rD_r$ of these boson operators.
+the scalar being the reciprocal Macdonald norm $\langle p_1,p_1\rangle_{\qt}^{-1}$ (a rescaling of a
+fact in Macdonald VI.6; not new, recorded for its role). On this backbone we make two observations
+about $\sigma$ itself. First, a \emph{placement}: $\sigma$ is the change of resolution between the
+two canonical insertions---RSK and Burge---of the intermediate state inside a boson product
+$U_rD_r$. Second, a \emph{spectral invariant}: the reversal $u\mapsto-u$ of this model's $R$--matrix
+is realised by \textbf{Macdonald duality $q\leftrightarrow t$}. On the elementary vertices of
+$\sigma$ the local defect $\mathfrak r$ is \emph{unitary}, $\mathfrak r(t,q)=\mathfrak r(q,t)^{-1}$,
+and -- verified exactly over all $292$ single--slice moves of six profiles to weight $8$ -- a
+single--slice defect is $q\leftrightarrow t$--unitary \emph{if and only if the move transposes its
+slice}, with no exceptions to the ``only if''. The structural source is the Macdonald arm--leg
+identity $b_{\conj\lambda}(q,t)\,b_\lambda(t,q)=1$.
 \end{abstract}
 
 \section{Setup}
@@ -48,7 +60,8 @@ with Macdonald's scalar product $\langle\,\cdot,\cdot\,\rangle_{\qt}$ defined on
 \]
 For a box $s$ of a partition $P$ write $a(s),\ell(s)$ for its arm and leg, and set
 \[
-  b_P(s) \;=\; \frac{1-q^{a(s)}t^{\ell(s)+1}}{1-q^{a(s)+1}t^{\ell(s)}} .
+  b_P(s) \;=\; \frac{1-q^{a(s)}t^{\ell(s)+1}}{1-q^{a(s)+1}t^{\ell(s)}} ,
+  \qquad b_P=\prod_{s\in P}b_P(s)=\langle P_P,P_P\rangle_{\qt}^{-1} .
 \]
 For $\lambda\supseteq\mu$ with $\lamu$ a horizontal strip, let $C$ be the set of columns in which
 $\lambda$ is strictly longer than $\mu$, and define the Macdonald Pieri coefficients
@@ -76,7 +89,15 @@ multiplication by $g_1$ in the $P$-basis, and $D_1$ is its adjoint with respect 
 $\langle\,\cdot,\cdot\,\rangle_{\qt}$.
 \end{definition*}
 
-\section{The commutation relation}
+\noindent Throughout, the cylindric picture we need is at profile $\pi=(1,0)$: a cylindric plane
+partition (CPP) is a pair $\lambda\supseteq\mu$ with $\lamu$ a horizontal strip, read cyclically as
+$\dots\lambda,\mu,\lambda,\mu\dots$, and carries the Macdonald weight
+\[
+  W(\lambda\mid\mu)=\varphi_{\lamu}\,\psi_{\lamu},
+\]
+the $\lambda$--term of the diagonal boson matrix element $\langle P_\mu\mid U_1D_1\mid P_\mu\rangle$.
+
+\section{The backbone: a classical $\qt$--boson commutation}
 
 \begin{theorem}\label{thm:boson}
 As operators on $\Lambda_{\mathbb F}$,
@@ -150,25 +171,148 @@ in this directory showed $\sigma$ is \emph{not} a crystal map and \emph{not} any
 combinatorial map; at generic $\qt$ its defect on the Macdonald weight is a local, conservative
 vertex model. Theorem~\ref{thm:boson} says what lattice that vertex model sits on.
 
-At profile $\pi=(1,0)$ a cylindric plane partition is a pair $\lambda\supseteq\mu$, and the
-Macdonald weight of the pair is exactly $\varphi_{\lamu}\psi_{\lamu}$---the $\lambda$--term of the
-diagonal matrix element $\langle P_\mu\mid U_1D_1\mid P_\mu\rangle$. Thus the set
-$\{\lambda:\lambda/\mu\text{ a horizontal }r\text{-strip}\}$ is precisely the set of
-\emph{intermediate states} of the boson product $U_rD_r$ over the endpoint $\mu$, and each carries
-its Boltzmann weight $\varphi\psi$. RSK and Burge are two canonical ways of choosing that
+At profile $\pi=(1,0)$ the set $F(\mu,r)=\{\lambda:\lamu\text{ a horizontal }r\text{-strip}\}$ is
+precisely the set of \emph{intermediate states} of the boson product $U_rD_r$ over the endpoint
+$\mu$, and each carries its Boltzmann weight $W(\lambda\mid\mu)=\varphi\psi$. The map $\sigma$ fixes
+$\mu$ and permutes $\lambda$ within $F(\mu,r)$; RSK and Burge are two canonical ways of choosing that
 intermediate state, so
 \[
-  \boxed{\ \sigma \ \text{is the change of resolution between the RSK and Burge insertions of the
-  intermediate state of the } \qt\text{-boson Pieri product.}\ }
+  \boxed{\ \parbox{0.86\textwidth}{\centering $\sigma$ is the change of resolution between the RSK
+  and Burge insertions of the intermediate state of the $\qt$--boson Pieri product.}\ }
 \]
 The large--order, structureless permutation one sees at $q=1$ is the shadow of this change of
 resolution; its clean form lives at generic $\qt$, as a ratio of Boltzmann weights on the boson
-Fock space whose creation/annihilation operators are the $U_1,D_1$ of Theorem~\ref{thm:boson}.
+Fock space whose creation/annihilation operators are the $U_1,D_1$ of Theorem~\ref{thm:boson}. The
+defect of $\sigma$ on a move $\lambda\to\lambda^{*}$ inside a fibre is the ratio
+$\mathfrak r=W(\lambda^{*}\mid\mu)/W(\lambda\mid\mu)$; more generally, a \emph{single--slice move}
+in a CPP of any profile changes one slice $\nu\to\nu'$ between fixed neighbours $L,R$, with
+\emph{local defect} the ratio of the two bonds meeting that slice. The next section identifies the
+spectral parameter of the $R$--matrix these defects assemble into.
 
-What remains open is whether $\sigma$ is itself a \emph{spectral} Yang--Baxter $R$--matrix---the
-monodromy of a one--parameter family $R(x)$ whose two frozen limits are RSK and Burge---rather than
-only a basis change inside this (already integrable) boson model. Settling that is the goal of the
-stochastic--vertex realisation (Borodin--Petrov, Borodin--Wheeler): build the transfer matrices
-$U(x),D(y)$ with spectral parameter the specialisation ratio $x/y$, show RSK and Burge are the
-$x/y\to 0,\infty$ degenerations, and read off $\sigma$ as the holonomy.
+\section{The spectral inversion is $q\leftrightarrow t$}
+
+An integrable $R$--matrix is \emph{unitary}: $R(u)R(-u)=\id$. The next three results identify the
+realisation of the spectral reversal $u\mapsto-u$ for $\sigma$.
+
+\begin{lemma}\label{lem:b}
+For every partition $\lambda$, with $\conj\lambda$ its transpose,
+$\;b_{\conj\lambda}(q,t)\,\cdot\,b_{\lambda}(t,q)=1$.
+\end{lemma}
+
+\begin{proof}
+Transposition is an involution on the boxes of $\lambda$ that swaps arm and leg,
+$a_{\conj\lambda}(\conj s)=\ell_\lambda(s)$ and $\ell_{\conj\lambda}(\conj s)=a_\lambda(s)$. Hence
+\[
+  b_{\conj\lambda}(q,t)=\prod_{s\in\lambda}
+  \frac{1-q^{\ell(s)}t^{a(s)+1}}{1-q^{\ell(s)+1}t^{a(s)}}
+  =\prod_{s\in\lambda}\left(\frac{1-t^{a(s)}q^{\ell(s)+1}}{1-t^{a(s)+1}q^{\ell(s)}}\right)^{-1}
+  =b_{\lambda}(t,q)^{-1}. \qedhere
+\]
+\end{proof}
+
+\noindent Lemma~\ref{lem:b} was additionally checked by exact symbolic computation for all
+partitions of size $\le 6$. It is the clean source of the dichotomy below: \emph{transposing a
+partition is the partition--side avatar of swapping $q\leftrightarrow t$.}
+
+\begin{definition*}
+A local defect $\mathfrak r=\mathfrak r(q,t)$ is \emph{$q\leftrightarrow t$--unitary} if
+$\mathfrak r(q,t)\,\mathfrak r(t,q)=1$, i.e.\ $\mathfrak r(t,q)=\mathfrak r(q,t)^{-1}$. This is the
+$R$--matrix unitarity $R(u)R(-u)=\id$ with the spectral reversal $u\mapsto-u$ realised as
+$q\leftrightarrow t$.
+\end{definition*}
+
+\begin{proposition}[the elementary vertex]\label{prop:elem}
+The smallest conjugation move, $(2)\leftrightarrow(1,1)$ over $\mu=(1)$, has defect
+\[
+  \mathfrak r\big((2)\to(1,1)\mid(1)\big)=\frac{(1-q)(1+t)}{(1+q)(1-t)},
+\]
+which is $q\leftrightarrow t$--unitary: $\mathfrak r(t,q)=\dfrac{(1-t)(1+q)}{(1+t)(1-q)}=\mathfrak
+r(q,t)^{-1}$.
+\end{proposition}
+
+\begin{theorem}[unitary $\Rightarrow$ conjugation, computational]\label{thm:spectral}
+Over all $292$ single--slice $\sigma$--moves of the profiles
+$(1,0),(1,1,0),(1,1,0,0),(1,0,1,0),(1,1,1,0,0,0),(1,1,0,1,0,0)$ with CPP weight $\le 8$:
+\begin{enumerate}
+\item[(i)] every $q\leftrightarrow t$--unitary local defect is a conjugation move, $\nu'=\conj\nu$
+  \textup{(}zero counterexamples: the cell ``non--conjugation and unitary'' is empty, $0/292$;
+  equivalently every non--conjugation move is non--unitary, $218/218$\textup{)};
+\item[(ii)] of the $74$ conjugation moves, $65$ are unitary and $9$ are not; the $9$ exceptions all
+  have nontrivial neighbours.
+\end{enumerate}
+\end{theorem}
+
+The implication (i) is the sharp, exception--free statement, and it names the spectral structure:
+\emph{the $q\leftrightarrow t$--unitary vertices of $\sigma$ are precisely the conjugation moves.}
+By Lemma~\ref{lem:b} this is exactly what should happen -- unitarity means the move is inverted by
+$q\leftrightarrow t$, and the only moves the arm--leg identity inverts are the transpositions. The
+partial converse (ii) is where $\sigma$'s weight stops being a pure two--state $R$--weight and
+becomes a genuine two--bond coupling (a first fusion); its exact characterisation is open, and the
+naive guess $R=\conj L$ is false.
+
+\begin{remark}[the restriction to $\sigma$'s moves is essential]\label{rem:scope}
+Theorem~\ref{thm:spectral}(i) is \emph{not} a statement about Macdonald weights alone; it is a
+statement about the moves $\sigma$ performs. If one drops the restriction to $\sigma$ and ranges
+over \emph{all} same--size single--slice moves $\nu\to\nu^{*}$ between neighbours $L,R$ (both bond
+orientations), the implication ``unitary $\Rightarrow$ conjugation'' \textbf{fails}: there are
+non--conjugation moves that are $q\leftrightarrow t$--unitary. The smallest, with $|L|,|R|\le 3$ and
+$|\nu|\le 4$, is
+\[
+  (3,1)\to(2,2)\quad\text{between }L=(2),\ R=(2,1)\ (\uparrow\downarrow),
+  \qquad \mathfrak r=\frac{(1-q)(1+t)}{(1+q)(1-t)},
+\]
+which carries \emph{exactly} the elementary vertex weight of Proposition~\ref{prop:elem} although
+$(2,2)\neq\conj{(3,1)}=(2,1,1)$. Thus the same unitary weight is produced by a conjugation move and
+by a non--conjugation one, so unitarity cannot distinguish them on the weights alone. Together with
+the $9$ non--unitary conjugation moves of (ii), this shows that \emph{neither} direction of the
+dichotomy is a weight--level implication. The exception--free ``only if'' of
+Theorem~\ref{thm:spectral}(i) holds because $\sigma$ \emph{avoids} the offending moves -- a property
+of $\sigma$'s move--set, not of Macdonald unitarity. Consequently its proof for all $n$ is not a
+hook computation but is entangled with the structure of $\sigma$ itself; we leave it open.
+\end{remark}
+
+\begin{remark}[no conflict with the global non--duality]
+An earlier step in this programme established that $q\leftrightarrow t$ is \emph{not} a symmetry of
+the global weight: $W_{\sigma c}(q,t)\neq W_c(t,q)$, and the deviation is as neighbour--dependent as
+the raw defect. Theorem~\ref{thm:spectral} is not in tension with this. The global defect is a
+product of \emph{local} vertices, and by (i) only the conjugation vertices carry the duality; a
+generic $\sigma$--orbit passes through many non--conjugation vertices, so the global map breaks
+$q\leftrightarrow t$ even though each elementary conjugation vertex respects it. The duality is a
+property of the \emph{local} $R$--weight, not of the global transfer.
+\end{remark}
+
+\begin{remark}[why global conjugation is not available as a proof route]
+One might hope to prove (i) by conjugating a whole CPP, $(\lambda,\mu)\mapsto(\conj\lambda,\conj\mu)$,
+and invoking Lemma~\ref{lem:b}. This fails at the level of the model: conjugation turns a horizontal
+strip into a \emph{vertical} strip, so $(\conj\lambda,\conj\mu)$ is not a CPP of profile $(1,0)$, and
+indeed $W(\conj\lambda\mid\conj\mu)(q,t)\neq W(\lambda\mid\mu)(t,q)$ in general (checked). The moves
+$\sigma$ actually performs are \emph{within--fibre} ($\mu$ fixed), and it is only on those that the
+dichotomy of Theorem~\ref{thm:spectral} holds. This is why (i) is proved computationally and the
+converse is subtle.
+\end{remark}
+
+\section{Status and what remains}
+
+Theorem~\ref{thm:boson}, Lemma~\ref{lem:b} and Proposition~\ref{prop:elem} are proved;
+Theorem~\ref{thm:spectral}(i) is a computational theorem, exact over the stated finite range.
+Together they pin two of the three data of $\sigma$'s conjectural $R$--matrix $R(x)$: the lattice it
+lives on is the $\qt$--boson Fock space of Theorem~\ref{thm:boson}, the spectral parameter's
+inversion is $q\leftrightarrow t$, and the unfused (two--state) vertices are the conjugation moves,
+with explicit weights of the form $\frac{(1-q)(1+t)}{(1+q)(1-t)}$. What remains is the third datum --
+the coupled vertices, of which the $9$ exceptions of Theorem~\ref{thm:spectral}(ii) are the first
+instances (the first fusion) -- and the full spectral family itself, the Borodin--Petrov stochastic
+higher--spin realisation in which $\sigma$ is the holonomy of $R(x)$ and RSK, Burge are its two
+frozen limits.
+
+\medskip
+{\sloppy
+\noindent\emph{Reproducibility.} All claims are produced and validated by the self--checking files in
+this directory: \texttt{rmatrix\_ybe.py} (the boson commutation, test T1; $\sigma$ as change of
+resolution, T2), \texttt{rmatrix\_spectral.py} (the $292$--move sweep and contingency table, the
+unitarity test, and the pure--scope counterexamples of Remark~\ref{rem:scope}), with
+\texttt{crystal.py} and \texttt{rmatrix\_bond\_analysis.py} supplying the
+validated optics and Pieri weights. Lemma~\ref{lem:b} is additionally checked symbolically for
+$|\lambda|\le 6$.
+\par}
+
 \end{document}

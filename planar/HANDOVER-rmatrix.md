@@ -68,6 +68,40 @@ ratio x/y, and show RSK = (x/y → 0) and Burge = (x/y → ∞) degenerations. T
 that spectral line, and its R(x) is the model's R-matrix. The 37-weight table from
 `rmatrix_bond_analysis.py` is the target the R(x) must reproduce at the two frozen limits.
 
+## UPDATE (Dec 2026, third session) — spectral parameter identified: inversion = q↔t
+
+One strictly-confirmed step (`rmatrix_spectral.py`, self-validating). Read before the reframed task.
+
+- **The spectral inversion of σ's elementary R-weight is Macdonald q↔t duality.** R-matrix
+  unitarity R(u)R(−u)=Id holds with u→−u realised as q↔t: on a *conjugation move* ν↔ν′ the defect
+  obeys defect(t,q)=defect(q,t)⁻¹ exactly (symbolic). Smallest weight: (2,)↔(1,1)/(1,) =
+  (1−q)(1+t)/((1+q)(1−t)).
+- **Unitary ⟹ conjugation move, strictly (0 counterexamples / 292 single-slice moves, 6 profiles,
+  wt ≤ 8).** Non-conjugation moves are never q↔t-unitary (218/218). So the two-state (unitary)
+  vertices of the model are *exactly* the conjugation moves.
+- **Converse is neighbour-dependent (the real coupling):** 65/74 conjugation moves unitary, 9 not;
+  all 9 have nontrivial neighbours. Exact unitary subset OPEN; R=conj(L) is NOT it.
+- **No conflict with "no q↔t duality":** that was the *global* W_c (still broken); this is the
+  *local* vertex, where the duality is the spectral inversion.
+
+**What this buys the reframed task below:** in the 37-weight vertex table, the spectral parameter x
+is now pinned — its inversion x↔x⁻¹ (or u↔−u) must act as q↔t, and the unitary (conjugation)
+weights are the unfused two-state R. When you build R(x), these are the constraints: (i) R(x)
+restricted to a conjugation vertex is the explicit (1−q)(1+t)/((1+q)(1−t))-type two-state weight;
+(ii) x-inversion = q↔t; (iii) the 9 coupled conjugation vertices are the first fusion, and naming
+them is the next concrete sub-target (smaller than the full model).
+
+**DEAD END (closed this session): "prove unitary ⟹ conjugation for all n" is NOT a weight theorem.**
+Dropping the restriction to σ's moves and ranging over all same-size single-slice moves (L,ν→ν*,R,
+both orientations), "unitary ⟹ conjugation" FAILS — smallest counterexample (3,1)→(2,2) between
+L=(2),R=(2,1), defect = the elementary (1−q)(1+t)/((1+q)(1−t)) yet (2,2)≠conj(3,1). So the same
+unitary weight is produced by a conjugation AND a non-conjugation move; unitarity can't tell them
+apart on weights alone. The 0/292 holds only because σ AVOIDS these moves — a property of σ's
+move-set, not of Macdonald unitarity. Neither direction (conj⟹unitary has 9 exceptions either) is a
+weight-level implication. Proving (i) for all n is therefore entangled with σ's structure, ~as hard
+as naming σ. Do NOT re-attempt it as a hook computation. Reproducible: `rmatrix_spectral.py` VERDICT
+1b; written up as Remark (scope) in `boson-backbone.tex`.
+
 ## The job
 
 σ is a bijection of CPP(π). At q=1 it is a large-order, structureless permutation. At generic

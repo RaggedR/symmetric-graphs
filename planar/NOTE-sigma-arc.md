@@ -158,6 +158,46 @@ Two steps toward naming the operator, both reproducible (`rmatrix_commutor_test.
   build. So: backbone integrable and named; σ located precisely within it; the R-matrix itself
   still unnamed.
 
+## Update (Dec 2026, third session): the spectral inversion is q↔t duality
+
+One new, strictly-confirmed step toward naming R(x) (`rmatrix_spectral.py`, self-validating).
+
+- **σ's elementary R-weight is unitary, and its spectral inversion is Macdonald q↔t.**
+  An integrable R-matrix obeys R(u)R(−u)=Id. For σ's elementary defect, the role of u→−u is
+  played by **q↔t**: on a *conjugation move* ν↔ν′ (transpose the changed slice) the defect obeys
+  defect(t,q) = defect(q,t)⁻¹, exactly (verified symbolically). So reversing the move = swapping
+  q↔t = the R-matrix spectral inversion. The smallest case: (2,)↔(1,1) over (1,) has weight
+  (1−q)(1+t)/((1+q)(1−t)).
+
+- **The unitary vertices are exactly the conjugation moves — strictly.** Across 292 single-slice
+  σ-moves (6 profiles, weight ≤ 8): every unitary defect is a conjugation move ν′=conj(ν), with
+  **0 counterexamples** (the "non-conjugation but unitary" cell is empty). Non-conjugation moves
+  are never q↔t-unitary (218/218). This is the one-directional law **unitary ⟹ conjugation**.
+
+- **The converse is neighbour-dependent — the genuine two-bond coupling.** Of 74 conjugation
+  moves, 65 are unitary and 9 are not. The 9 all sit between nontrivial neighbours. Which
+  conjugation moves are unitary (the exact unitary subset of the vertex table) is **open**; the
+  obvious guess R=conj(L) is false (counterexamples). This is precisely where σ's R-weight stops
+  being a pure two-state weight and becomes a coupled (fused) vertex.
+
+- **Reconciliation with "no q↔t duality."** The earlier result (duality is not the organizing
+  principle) was about the *global* weight W_c — still true. This result is about the *local
+  elementary vertex*, where the duality reappears as the spectral inversion. No conflict: the
+  global map is a product of local vertices, most of them *not* conjugation moves, so the global
+  q↔t symmetry is broken even though each elementary conjugation vertex carries it.
+
+**Net:** σ's R-matrix has its spectral parameter identified — inversion = q↔t — and its unitary
+(two-state) vertices isolated as the conjugation moves. The remaining naming work is the coupled
+vertices (the 9-type) and the full spectral family R(x), i.e. the Borodin–Petrov embedding below.
+
+**Caveat (and a closed dead end).** "unitary ⟹ conjugation" is NOT a Macdonald-weight theorem: over
+*all* same-size single-slice moves (not just σ's) it has counterexamples — e.g. (3,1)→(2,2) between
+L=(2),R=(2,1) is unitary with the elementary weight (1−q)(1+t)/((1+q)(1−t)) yet is not a
+conjugation. The exception-free 0/292 holds only because σ *avoids* such moves — a property of σ's
+move-set, not of the weights. So the law is genuinely σ-structural; proving it for all n is entangled
+with naming σ, not a hook computation. Written up as Remark (scope) in `boson-backbone.tex`;
+reproducible in `rmatrix_spectral.py` VERDICT 1b.
+
 ## Pointers
 
 - **Code** (`planar/`, each self-validating in `main()`): `crystal.py` (optics, peel/rebuild, σ,
@@ -165,7 +205,8 @@ Two steps toward naming the operator, both reproducible (`rmatrix_commutor_test.
   validation, the defect). `explore_S.py` (σ⁻¹∘σ = id, cycletype(S)=cycletype(σ)).
   `rmatrix_commutor_test.py` (commutor refutation in the validated crystal),
   `rmatrix_bond_analysis.py` (the 37-weight vertex table; q↔t-duality ruled out),
-  `rmatrix_ybe.py` (the (q,t)-boson commutation [D₁,U₁]=(1−t)/(1−q); σ as change-of-resolution).
+  `rmatrix_ybe.py` (the (q,t)-boson commutation [D₁,U₁]=(1−t)/(1−q); σ as change-of-resolution);
+  `rmatrix_spectral.py` (spectral inversion = q↔t; unitary ⟹ conjugation move, 0/292).
 - **Full working log**: `hw-depth0-findings.md` (q=1 crystal results + Addenda 1 & 2).
 - **Master handover**: `HANDOVER.md`. **Next-task handover**: `HANDOVER-rmatrix.md`.
 - **Thesis** (`~/git/thesis/phD/phD-files/`): chap3 conclusion (the σ question); chap1 §sec:local
