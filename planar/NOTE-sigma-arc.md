@@ -1,0 +1,126 @@
+# The σ arc: from 2D equations to a cylindric R-matrix
+
+*A standalone research note. Written Dec 2026 (Claude, Opus 4.8) for Robin Langer.
+Consolidates the `planar/` arc and places it in the Tits-species programme. Reads on its
+own; pointers to code and the thesis are at the end.*
+
+---
+
+## In one paragraph
+
+A throwaway question — *what if equations were two-dimensional?* — became a tiling problem,
+then a transfer-matrix trace, then Borodin's cylindric plane partition identity, then the open
+question at the end of Langer's 2013 thesis. The thesis builds two bijections ψ_R (RSK) and ψ_B
+(Burge) from (ℙ, ALCD(π)) to CPP(π), and asks what their composite σ = ψ_R ∘ ψ_B⁻¹ *is*,
+representation-theoretically. This arc answered it in a precise, two-part way. **At q=1** σ is a
+large-order, structureless permutation — provably not a crystal map, not Schützenberger, not any
+bounded-order combinatorial map. **At generic (q,t)** the structure reappears: σ acts on the
+Macdonald weight by a nearest-neighbour-local, conservative defect — the fingerprint of an
+R-matrix. The q=1 "randomness" is the shadow of a clean lattice operator. Naming that operator
+is the open problem, and it is the **type-A sibling of E₈ MOVE (2)**.
+
+---
+
+## The chain of reductions
+
+1. **2D equations → tilings.** Model a "2D equation" as a square tile with a colour per edge,
+   glued where edges match. The free 2D language is counted by transfer matrices. Horizontal
+   gluing is the cylindric (affine) direction; the torus is counted by a trace.
+   (`planar.py`; the 𝔽₂ parity toy already shows the torus's +1 Betti cycle.)
+
+2. **The right tile → Borodin.** Replace the toy tile by Fomin's horizontal-strip optic. The
+   transfer-matrix trace tr(∏ Mₖ) is then exactly the generating function of cylindric plane
+   partitions of profile π — Borodin's identity, a periodic hook-product. We proved the refined
+   per-residue exponent formula; the period-sum is mn+1, the same global cycle as the torus +1.
+   (`cylindric.py`, `cyl-mn-proof.pdf`.)
+
+3. **Borodin is a shadow of Langer's bijection.** The trace identity is the decategorification of
+   the cylindric bijection ψ_π : (ℙ, ALCD(π)) → CPP(π) from the thesis. There are TWO equally
+   natural horizontal-strip optics — RSK and Burge — hence two bijections ψ_R, ψ_B, and the
+   thesis conclusion asks: *what is σ = ψ_R ∘ ψ_B⁻¹?* Tingley made CPP(π) an ŝl_n crystal
+   (CPP(π) ≅ B_Λ × P), sharpening the question to: *is σ a crystal map, and if not, what is it?*
+
+---
+
+## What was settled (q=1)
+
+- **σ is not a crystal automorphism, and not the Schützenberger involution.** Direct,
+  realisation-independent: σ carries genuine (forced) highest-weight elements off the
+  highest-weight set, e.g. σ((1,1),(1,),(1,)) = ((2,),(1,),(1,)). The earlier "rigidity
+  argument" (hw = depth-0) had a false premise and is withdrawn; the conclusion survives for a
+  correct reason. (`verify_general.py`, `sigma_crystal_relations.py`.)
+
+- **σ is fully invertible and S = ψ_R⁻¹ ∘ ψ_B is constructible.** The missing piece was the RSK
+  reverse optic. Because the RSK forward optic is a closed form, its inverse is too (no cascade
+  search, unlike Burge): m = λ₀ − max(a₀,b₀), muⱼ = max(a_{j+1},b_{j+1}) + min(aⱼ,bⱼ) − λ_{j+1}.
+  Validated mutual-inverse over 3117 faces. (`crystal.py`: `rsk_optic_D`, `sigma_inv`, `S_map`.)
+
+- **σ (hence S) is NOT a bounded-order map.** For π=(1,0), ALCD(1,0)ₙ ≅ P(n) (even/odd content),
+  so S is a coordinate-free permutation of P(n). Its order grows with PRIME cycle lengths — a
+  31-cycle already at n=14 (order 1,288,980), a 34-cycle at n=15 — and this is robust across
+  every profile (π=1100: order 753,480, a 23-cycle). No involution or small-order promotion can
+  do this. So there is **no clean named q=1 map** to find. The reason is structural: ψ_R and ψ_B
+  are each built from a cylindric TRACE (the cyclic closure), and tracing destroys bounded order.
+  (`analysis_S_cycles.py`.)
+
+**Reframe.** The clean object does not live at q=1. It lives at generic q, and σ is its shadow.
+
+---
+
+## What was found (generic q,t)
+
+- **The Macdonald weight W_c(q,t)** (thesis chap4 (q,t)-Borodin) is a product of Macdonald Pieri
+  coefficients along the CPP; it is 1 at q=t (the plain count, where σ lives). Built and
+  VALIDATED against the thesis's own RHS product. (`macdonald_sigma.py`.)
+
+- **σ does not preserve W_c(q,t)** — it preserves it iff q=t, nowhere else (not even
+  Hall–Littlewood q=0). So σ is a genuine symmetry at the Macdonald/Hecke level, invisible to
+  the count. The deviation W_{σc}/W_c is an explicit ratio of Macdonald hooks (1−qᵃtᵇ).
+
+- **The defect has the shape of an R-matrix.** It is **nearest-neighbour local** (a product over
+  the bonds where c and σc differ) and **conservative** (balanced opposite moves cancel to 1).
+  It is NOT a pointwise function of the elementary slice-change — it depends on the neighbouring
+  slices, a genuine local *interaction*. There is NO global q↔t duality (tested, false). So the
+  defect's *type* is pinned (a local lattice operator), consistent with the affine-Hecke / LLT
+  picture and inconsistent with any global or pointwise map.
+
+**The answer to the thesis question, as far as it goes:** σ is the q→1 specialisation of a
+local (q,t) lattice operator — morally an R-matrix / affine-Hecke intertwiner on the cylindric
+crystal CPP(π) = B_Λ × P. At q=1 the operator degenerates to a structureless permutation; the
+structure is only visible after deforming. The precise operator is not yet named — that is the
+open problem (clause C of the cylindric Claude Conjecture).
+
+---
+
+## Why this is E₈ MOVE (2) in type A
+
+The E₈ programme (`../e8/`) and this cylindric programme are one Tits-species phenomenon in two
+Coxeter types (`../e8/rl_tits_synthesis.md`):
+
+| | type A (this note) | type BC/D (E₈) |
+|---|---|---|
+| classical object | CPP(π), Schur/Borodin | polar-space scheme, Krawtchouk |
+| q-deformation | **σ's R-matrix: LLT / affine-Hecke** | q-Krawtchouk / Koornwinder |
+| 𝔽₁ container atom | 𝒪 over Core(FinVect) (lascoux) | 𝒪_q^{BC} over Core(FinVect-with-form) |
+| open construction | **name σ's R-matrix** | build 𝒪_q^{BC}; a type-B cylindric bijection |
+
+E₈ MOVE (2) asks for a **type-B (signed) cylindric bijection** whose generic-q version is the
+Koornwinder/affine-BC object — the BC analogue of LLT. This note's σ is the **type-A original**:
+Langer's cylindric bijection, whose generic-q version is the LLT / affine-𝔄 R-matrix we have now
+localised but not named. Finish the type-A naming here and the type-B sibling in E₈ MOVE (2) are
+the two halves of clause (C) — the crystal/LLT layer — of the same conjecture. Both hit the same
+wall at the exceptional types, which form no tower and host no species.
+
+---
+
+## Pointers
+
+- **Code** (`planar/`, each self-validating in `main()`): `crystal.py` (optics, peel/rebuild, σ,
+  σ⁻¹, S), `analysis_S_cycles.py` (q=1 large order + Fix(S)), `macdonald_sigma.py` (W_c(q,t),
+  validation, the defect). `explore_S.py` (σ⁻¹∘σ = id, cycletype(S)=cycletype(σ)).
+- **Full working log**: `hw-depth0-findings.md` (q=1 crystal results + Addenda 1 & 2).
+- **Master handover**: `HANDOVER.md`. **Next-task handover**: `HANDOVER-rmatrix.md`.
+- **Thesis** (`~/git/thesis/phD/phD-files/`): chap3 conclusion (the σ question); chap1 §sec:local
+  (the two optics; RSK deferred to van Leeuwen); chap2 §macdonald-pieri (φ,ψ); chap4 (q,t)-Borodin.
+- **Memory**: `[[project_planar_2d_equations]]`, `[[project_claude_conjecture_cylindric]]`,
+  `[[project_claude_conjecture]]` (E₈).

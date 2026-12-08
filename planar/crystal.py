@@ -207,6 +207,26 @@ def rsk_optic_U(alpha, beta, m, mu):
     return trim(tuple(lam))
 
 
+def rsk_optic_D(alpha, beta, lam):
+    """The RSK horizontal-strip REVERSE optic D^R_{alpha,beta}(lambda) = (m,mu),
+    the inverse of rsk_optic_U.  Because the forward rule is a closed form, so is
+    its inverse -- no cascade search (contrast burge_D):
+        m      = lam_1 - max(a_1,b_1)
+        mu_j   = max(a_{j+1},b_{j+1}) + min(a_j,b_j) - lam_{j+1}   (j >= 1)
+    Requires lambda in U(alpha) cap U(beta)."""
+    g = lambda p, i: p[i] if 0 <= i < len(p) else 0
+    L = max(len(lam), len(alpha), len(beta)) + 2
+    m = g(lam, 0) - max(g(alpha, 0), g(beta, 0))
+    mu = []
+    for j in range(L):
+        mu.append(max(g(alpha, j + 1), g(beta, j + 1))
+                  + min(g(alpha, j), g(beta, j)) - g(lam, j + 1))
+    mu = trim(tuple(mu))
+    assert is_partition(mu), f"RSK D produced non-partition {mu}"
+    assert m >= 0, f"RSK D produced negative content m={m}"
+    return m, mu
+
+
 def schensted_shape(word):
     """Ordinary RSK row-insertion; return the shape of the insertion tableau."""
     import bisect
@@ -271,11 +291,36 @@ def psi_B_inv(cpp, pi):
     return peel(cpp, list(pi), burge_D)
 
 
+def psi_R_inv(cpp, pi):
+    """RSK: CPP(pi) -> (gamma, sweeps).  Now constructible via rsk_optic_D."""
+    return peel(cpp, list(pi), rsk_optic_D)
+
+
 def sigma(cpp, pi):
     """sigma = psi_R o psi_B^{-1} : CPP(pi) -> CPP(pi).
     Peel with the Burge reverse optic, rebuild with the RSK forward optic."""
     gamma, sweeps = peel(cpp, list(pi), burge_D)
     return rebuild(gamma, sweeps, pi, rsk_optic_U)
+
+
+def sigma_inv(cpp, pi):
+    """sigma^{-1} = psi_B o psi_R^{-1} : CPP(pi) -> CPP(pi).
+    Peel with the RSK reverse optic, rebuild with the Burge forward optic."""
+    gamma, sweeps = peel(cpp, list(pi), rsk_optic_D)
+    return rebuild(gamma, sweeps, pi, burge_U)
+
+
+def canon_alcd(gamma, sweeps):
+    """Hashable representative of an ALCD element (gamma, sweeps)."""
+    return (gamma, tuple(tuple(layer) for layer in sweeps))
+
+
+def S_map(cpp, pi):
+    """S = psi_R^{-1} o psi_B on the ALCD domain, read off at the ALCD point
+    d = psi_B^{-1}(cpp): returns (d, S(d)) = (psi_B^{-1}(cpp), psi_R^{-1}(cpp)).
+     psi_R conjugates S to sigma^{-1}, so S and sigma share cycle type."""
+    return canon_alcd(*peel(cpp, list(pi), burge_D)), \
+           canon_alcd(*peel(cpp, list(pi), rsk_optic_D))
 
 
 def depth_of(cpp, pi):
@@ -409,7 +454,7 @@ def main():
     print("=" * 70)
     print("RSK horizontal-strip optic U^R: validate and contrast with Burge")
     print("=" * 70)
-    wt = land = inj = True
+    wt = land = inj = inv = True
     diff = 0
     for alpha in parts:
         Da = D_set(alpha, N)
@@ -429,9 +474,13 @@ def main():
                     seen[lam] = (mm, mu)
                     if lam != burge_U(alpha, beta, mm, mu):
                         diff += 1
+                    # reverse optic D^R inverts U^R
+                    if rsk_optic_D(alpha, beta, lam) != (mm, mu):
+                        inv = False
     print(f"  weight:{wt}  lands in U(a)∩U(b):{land}  injective in (m,mu):{inj}")
+    print(f"  U^R,D^R mutually inverse: {inv}")
     print(f"  differs from the Burge optic on {diff} faces (so RSK != Burge)")
-    print(f"\n  => both per-face optics (Burge, RSK) validated.\n")
+    print(f"\n  => both per-face optics (Burge, RSK), both directions, validated.\n")
 
     print("=" * 70)
     print("Cylindric assembly: psi_B round-trip, then sigma = psi_R o psi_B^{-1}")

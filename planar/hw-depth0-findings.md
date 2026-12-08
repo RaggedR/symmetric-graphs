@@ -189,3 +189,139 @@ against p(w), then map depth-0 CPPs through and test e_i^MM = 0.
 - `explore_hw.py` — Misra–Miwa Fock hw partitions = n-fold partitions, count p(d).
 - `cpp_crystal.py` — Tingley e_i/f_i on seq; convention search; the crux diagnosis.
 - `cpp_crystal_guard.py` — adds the weight-axiom guard (still underdetermined: 85 pass).
+
+---
+
+## Addendum (Dec 2026): the RSK reverse optic, σ⁻¹, and S = ψ_R⁻¹ ∘ ψ_B
+
+The handover's step-1 blocker — a missing RSK reverse optic — is cleared.
+
+**`rsk_optic_D` (new).** The thesis (chap1 §sec:local-explicit, line 1670) gives the Burge
+local rule explicitly but defers the RSK rule to van Leeuwen. We did not need van Leeuwen:
+`rsk_optic_U` already existed in closed form, and a closed form inverts to a closed form
+(no cascade search, unlike `burge_D`):
+
+    m      = λ₀ − max(a₀,b₀)
+    mu[j]  = max(a_{j+1},b_{j+1}) + min(a_j,b_j) − λ_{j+1}      (j ≥ 0)
+
+Validated in `crystal.py main()`: U^R and D^R mutually inverse over all 3117 small faces,
+weight condition |λ|+|μ| = |α|+|β|+m, image in U(α)∩U(β).
+
+**Consequences (all previously impossible):**
+- `sigma_inv` = ψ_B ∘ ψ_R⁻¹ inverts σ = ψ_R ∘ ψ_B⁻¹ on both sides, every profile. (σ was only
+  invertible by brute-force table inversion before.)
+- `S_map` builds S = ψ_R⁻¹ ∘ ψ_B on the ALCD domain. S is a genuine permutation of ALCD(π),
+  and cycletype(S) = cycletype(σ) on all 5 profiles. This is FORCED by conjugacy (ψ_R
+  conjugates S to σ⁻¹), so it is a pipeline-consistency check, not an identification of S.
+  (`explore_S.py`.)
+
+**New structural finding — S changes the (γ,𝔡) grading.** ψ_R and ψ_B peel the SAME CPP to
+DIFFERENT floors and DIFFERENT depths. Example: CPP ((1,),(2,),(1,),()) → depth 2 under Burge,
+depth 3 under RSK (same total content). First probe of S on ALCD:
+- π=(1,0): |ALCD|=67, 21 fixed points; γ preserved on 21, conjugated on 15, neither on the rest.
+- π=(1,1,0): |ALCD|=67, 28 fixed points; γ preserved on 32, conjugated on 30.
+So S's action on γ is context-dependent (fixes / conjugates / neither) — the ALCD-side mirror of
+σ's per-slice context-dependence. The thesis's "ψ_R, ψ_B related by Schützenberger" is a
+statement about the correspondences, and does NOT make S grading-preserving.
+
+**Identification of S — the decisive finding (Dec 2026): S is NOT a bounded-order map.**
+For π=(1,0) the ALCD domain is maximally clean — a single profile inversion (i,j)=(1,2), so an
+ALCD element is (γ; m₀,m₁,…) (floor + one label per depth k, hook 2k+1). Its canonical CONTENT
+PARTITION — even parts {2γᵢ} ∪ odd parts (2k+1 with mult mₖ) — is a BIJECTION ALCD(1,0)ₙ ≅ P(n)
+(|ALCD(1,0)ₙ| = p(n)). So S induces a permutation of P(n), and its cycle type is
+coordinate-independent (naming elements by content vs (γ,m) vs CPP cannot change cycle lengths).
+
+The cycle types (`analysis_S_cycles.py`): order grows fast and carries PRIME cycle lengths —
+n=5:4, 7:30, 9:42, 10:168, 12:15708, **14:1,288,980 (with a 31-cycle and a 27-cycle)**, 15 has a
+34-cycle. Cross-check: pooling #fixed over n=0..8 gives 1+1+2+1+3+1+4+1+7 = 21 = σ's 21 fixed
+points at W=8 (crystal.py), and the W=8 5-cycle is the n=7 5-cycle. Pipeline sound.
+
+A prime 31-orbit on the weight-14 fibre cannot come from an involution (evacuation /
+Schützenberger, order 2) or from any small-order map. **This FALSIFIES the handover's leading
+hypothesis** that S is a one-sided Schützenberger/promotion map, and strengthens "σ is not the
+Schützenberger involution" to **"σ is not any bounded-order combinatorial map."** Structural
+reason: ψ_R and ψ_B are each built from a cylindric TRACE (the cyclic closure), and tracing is
+where bounded order dies — a promotion lives on one tableau; S lives on a cyclically-closed
+diagram.
+
+**Robust across profiles (not special to π=(1,0)).** Unbounded order also holds for every
+multi-peak profile tested: π=1100 reaches order 753,480 with a 23-cycle (prime) at weight 16;
+π=1010 a 15-cycle; π=111000 a 16-cycle. The max cycle length grows with weight in all cases.
+
+**Fix(S) structure (π=(1,0)).** Two provable infinite families are always fixed:
+(i) partitions into EVEN parts — these are exactly the depth-0 ALCD elements (λ=2γ, no sweeps),
+and S fixes depth-0 (theorem); (ii) {1ⁿ} — a single depth-0 label n over the empty floor, where
+burge_U(∅,∅,n,∅) = rsk_optic_U(∅,∅,n,∅) = (n), so both optics agree. A third stable family
+5.2.1ᵃ is fixed for all a≥0. Beyond these the fixed set has IRREGULAR sporadics (7.4.2.1 at k=7;
+5.5.4.1ᵇ from k=8; then 9.6.4.2.1, 7.6.5.2.1.1 at k=11; 6.5.5.5.1.1.1 at k=12 — no pattern).
+CORRECTION: an earlier note here conjectured #Fix(S) on P(2k) = p(k)+⌈k/3⌉; it matched k≤9 but
+is FALSE — it fails at k=10 (#Fix=45, formula 46) and k=11 (61 vs 60). The agreement locus of
+RSK and Burge has no clean closed count; only the even-parts (depth-0), {1ⁿ}, and 5.2.1ᵃ
+families are structural.
+
+**Reframed open problem.** Do NOT look for a named finite-order q=1 map — there is none. The
+clean statement, if it exists, lives at GENERIC q (clause C: the affine-Hecke / LLT /
+Koornwinder level), where S is the q→1 shadow of an R-matrix / intertwiner, and the shadow
+scrambles into this large-order permutation. The next step is therefore not more q=1 orbit
+analysis but building (even partially) the generic-q deformation whose q=1 image is S — which
+is exactly clause C of the cylindric Claude Conjecture and ties back to the E₈ q-Krawtchouk
+side (rl_HANDOVER_tits_species.md MOVE (2)).
+
+## Files (addendum)
+- `crystal.py` — now also `rsk_optic_D`, `psi_R_inv`, `sigma_inv`, `canon_alcd`, `S_map`.
+- `explore_S.py` — σ_inv ∘ σ = id; S a permutation of ALCD(π); cycletype(S) = cycletype(σ).
+- `analysis_S_cycles.py` — S as a permutation of P(n) for π=(1,0); cycle types, large order.
+
+---
+
+## Addendum 2 (Dec 2026): σ's Macdonald (q,t) fingerprint — the generic-q handle
+
+The reframe said the clean object lives at generic q. `macdonald_sigma.py` gives the first
+concrete grip, using the thesis's OWN (q,t)-Borodin (chap4 Thm qt-borodin).
+
+**W_c(q,t) built and validated.** Each CPP carries W_c = ∏_{up} φ_{μᵏ/μᵏ⁻¹} · ∏_{down} ψ_{μᵏ⁻¹/μᵏ},
+the Macdonald Pieri coefficients (chap2 eq pieri-coeff/2):
+  φ_{λ/μ} = [∏_{s∈λ, col∈C} b_λ(s)] / [∏_{s∈μ, col∈C} b_μ(s)],
+  ψ_{λ/μ} = [∏_{s∈μ, col∉C} b_μ(s)] / [∏_{s∈λ, col∉C} b_λ(s)],
+  b_P(s) = (1−qᵃtˡ⁺¹)/(1−qᵃ⁺¹tˡ),  C = columns where λ is longer than μ.
+(NB the λ-part and μ-part range over DIFFERENT box sets — λ's boxes and μ's boxes; getting this
+wrong makes every coeff ≈1. Caught by the validation.) VALIDATED numerically at generic (q,t):
+Σ_c W_c z^|c| equals the thesis RHS product for π ∈ {10,1100,110,1010} to z⁸.
+
+**σ does NOT preserve W_c(q,t).** It preserves W_c iff q=t (the Schur/count point) — not even at
+Hall–Littlewood q=0. So σ is a genuine symmetry at the Macdonald/Hecke level, not just of the
+count. The deviation W_{σc}/W_c is an explicit ratio of Macdonald hooks (1−qᵃtᵇ), e.g.
+  ((2,),(1,)) → ((1,1),(1,)) :  (q−1)(t+1) / ((q+1)(t−1)),
+  ((2,1),(1,)) → ((3,),(1,)) :  (t−1)(qt−1)(q²+q+1) / ((q−1)(q+1)(qt²−1)).
+Two structural properties: (i) LOCALITY — the ratio depends only on the slices where c and σc
+differ (steps away from the change cancel); (ii) the SAME local move gives the SAME ratio
+regardless of spectator slices (e.g. (2,1)↔(3,) over spectator (1,) or (2,) → identical ratio).
+Both are R-matrix-like.
+
+**Coherent picture.** At q=1 σ is a structureless large-order permutation (Addendum 1); turn on
+(q,t) and its action resolves into clean, local Macdonald hook ratios; at q=t it trivializes to
+"preserves the count." σ is the q=1 shadow of a (q,t)/Macdonald object. Identifying that object
+(the R-matrix / Pieri non-commutativity whose matrix-coefficient is W_{σc}/W_c) is the reframed
+open prize (HANDOVER What's-next #3).
+
+**Structure of the defect W_{σc}/W_c (tabulated by local move).** Two things hold, two fail:
+- HOLDS — **nearest-neighbor locality.** The ratio is a product over the bonds where c and σc
+  differ, of (new Pieri / old Pieri); bonds away from the change cancel. (R-matrix-like.)
+- HOLDS — **conservation.** Balanced opposite moves cancel to ratio 1 (e.g. one slice
+  (1,1)→(2,) and another (2,)→(1,1) in the same σ-image) — up- and down-conjugation ratios are
+  reciprocal.
+- FAILS — the ratio is NOT a pointwise function of the elementary slice-change: the same move
+  (e.g. (2,)→(1,1)) gives different ratios under different neighbouring slices. So the defect is
+  a genuine local *interaction*, not a per-slice weight.
+- FAILS — there is NO global q↔t duality. Tested: R_{conj c}(q,t) ≠ R_c(t,q) in general (the
+  q↔t-antisymmetry of the single move (2,)→(1,1) was a small-case coincidence). (Caveat: slicewise
+  conjugation of a CPP is not a CPP of the same profile, so the naive duality test is ill-posed.)
+- Side closed form: for a single row, W_c((m),∅) = ∏_{i=0}^{m-1}(1−qⁱt)/(1−q^{i+1}) (a (q,t)
+  principal specialization).
+So the defect's SHAPE is pinned (local, conservative) but the R-matrix itself is not named — that
+naming is the open construction (clause C), not a q=1 computation.
+
+## Files (addendum 2)
+- `macdonald_sigma.py` — W_c(q,t) via Pieri coeffs; validated vs the thesis (q,t)-Borodin RHS;
+  σ does not preserve W_c (q=t only); symbolic fingerprint W_{σc}/W_c. The locality/conservation
+  tabulation and the duality tests are reproducible from its phi/psi/W machinery.

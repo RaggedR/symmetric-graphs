@@ -35,9 +35,14 @@ quantum Schur–Weyl. It is the type-A / classical-BCD partner of the E₈-polar
 
 ## Reading list — get up to speed (in order)
 
+**0. `NOTE-sigma-arc.md`** — the standalone synthesis of the whole arc (2D equations → Borodin →
+σ → q=1 large-order shadow → (q,t) local R-matrix defect → E₈ MOVE (2)). Read this FIRST for the
+story. **`HANDOVER-rmatrix.md`** is the focused next-task handover (name σ's R-matrix; lead
+hypothesis = crystal commutor / cactus group).
+
 **1. This file.** Then **`hw-depth0-findings.md`** — the full write-up of the two main results
-(hw ≠ depth-0; σ is not a crystal automorphism) with proofs and the code map. That is the live
-edge.
+(hw ≠ depth-0; σ is not a crystal automorphism) with proofs and the code map, plus Addenda 1–2
+(the RSK reverse optic, S's large order, the Macdonald (q,t) defect). That is the live edge.
 
 **2. The memory + bulletin board.**
 - `~/.claude/projects/-Users-robin-git-graphviz/memory/project_planar_2d_equations.md` — the
@@ -60,8 +65,11 @@ edge.
   (∅-component character = partitions into odd parts). The ℓ=1 CPP crystal **is** this.
 - `crystal.py` — the heart: the three validated optics (Burge `burge_U`/`burge_D`, Fomin
   single-box `fomin_NE`, RSK horizontal-strip `rsk_optic_U`), the cylindric assembly
-  (`peel`/`rebuild`), and **`sigma`**. NB: there is a Burge **reverse** optic (`burge_D`) but
-  **no RSK reverse optic** — this is the gap to fill (see What's next).
+  (`peel`/`rebuild`), and **`sigma`**. The RSK **reverse** optic `rsk_optic_D` is now built
+  (closed-form inverse of `rsk_optic_U`, validated mutual-inverse over 3117 faces), so
+  `sigma_inv` (= ψ_B ∘ ψ_R⁻¹), `psi_R_inv`, and `S_map` (= ψ_R⁻¹ ∘ ψ_B) all exist.
+- `explore_S.py` — builds S = ψ_R⁻¹ ∘ ψ_B on ALCD(π); checks σ_inv inverts σ and the
+  conjugacy prediction cycletype(S) = cycletype(σ).
 - `explore_l1.py`, `explore_hw.py` — the empirical grounding (CPP(n,1) ≅ all partitions by
   weight; Misra–Miwa hw partitions).
 - `planar.py`, `cylindric.py` — the original 2D-equation toy and the Borodin trace.
@@ -113,6 +121,33 @@ Schützenberger involution (the thesis cites this for the ψ_R ↔ ψ_B relation
 - **σ is NOT the Schützenberger involution** either: it satisfies neither the automorphism nor
   the anti-automorphism intertwining relation with eᵢ/fᵢ (and it is not an involution).
   (`sigma_crystal_relations.py`.)
+- **RSK reverse optic `rsk_optic_D` built and validated** (Dec 2026). The thesis defers the
+  RSK local rule to van Leeuwen, but `rsk_optic_U` already existed in closed form, so its
+  inverse is closed form too (no cascade search, unlike `burge_D`):
+  m = λ₀−max(a₀,b₀), muⱼ = max(a_{j+1},b_{j+1})+min(aⱼ,bⱼ)−λ_{j+1}. Mutual-inverse + weight
+  over all 3117 small faces. Consequence: **σ is now fully invertible** (`sigma_inv` inverts
+  σ both sides, every profile) and **S = ψ_R⁻¹ ∘ ψ_B is constructible** on ALCD(π).
+- **S is a genuine permutation of ALCD(π); cycletype(S) = cycletype(σ)** on all 5 profiles
+  (forced by conjugacy — ψ_R conjugates S to σ⁻¹ — so it confirms the pipeline, does not yet
+  identify S). (`explore_S.py`.)
+- **σ (hence S) is NOT a bounded-order map.** For π=(1,0), ALCD(1,0)ₙ ≅ P(n), and S's order on
+  the weight-n fibre grows with prime cycle lengths (31-cycle at n=14, order 1,288,980). Rules
+  out evacuation / Schützenberger / small-order promotion. The q=1 shadow is genuinely
+  large-order; any clean map lives at generic q. (`analysis_S_cycles.py`, see What's-next #2/#3.)
+- **σ's Macdonald (q,t) fingerprint computed** (`macdonald_sigma.py`). Built the (q,t)-weight
+  W_c(q,t) = ∏ Pieri coeffs (thesis chap4), VALIDATED it against the thesis (q,t)-Borodin RHS
+  product for every profile. **σ does NOT preserve W_c(q,t)** — it preserves it iff q=t (the
+  Schur/count point), not even at Hall–Littlewood q=0. The deviation W_{σc}/W_c is an explicit
+  ratio of Macdonald hooks (1−qᵃtᵇ); it is LOCAL (depends only on the slices where c and σc
+  differ) and the same local move gives the same ratio regardless of spectators. So the
+  large-order q=1 permutation is the shadow of a clean (q,t)-level action — exactly the
+  generic-q picture of #3.
+- **ψ_R and ψ_B give genuinely DIFFERENT (γ,𝔡) decompositions of the same CPP.** S does not
+  preserve the floor γ nor the depth: e.g. CPP ((1,),(2,),(1,),()) peels to depth 2 under
+  Burge, depth 3 under RSK (same total content). S's action on γ is context-dependent
+  (sometimes fixes it, sometimes conjugates, sometimes neither) — the ALCD-side mirror of σ's
+  per-slice context-dependence. So identifying S must account for a change of grading, not
+  just a tableau involution.
 
 **σ structural facts (verified, 5 profiles, W=11) — the handle for the positive identity:**
 - Acts within each refined-weight space; a bijection there (fibre-wise permutation).
@@ -136,24 +171,47 @@ Schützenberger involution (the thesis cites this for the ψ_R ↔ ψ_B relation
 
 ## What's next (concrete, in priority order)
 
-**1. Build the RSK reverse optic and test the conjugacy hypothesis.** This is the clean next
-step and the current blocker. `crystal.py` has `burge_D` (the Burge reverse optic) but **no**
-`rsk_optic_D`. Implement it (invert the `rsk_optic_U` local rule the way `burge_D` inverts
-`burge_U`; validate it the same way — mutual-inverse + weight condition over small faces).
-Then `peel`-with-RSK gives **ψ_R⁻¹**, so you can compute
-    S = ψ_R⁻¹ ∘ ψ_B   (a map on the ALCD domain (ℙ, ALCD(π))),
-and σ = ψ_R ∘ S⁻¹ ∘ ψ_R⁻¹ becomes σ *conjugated into* S. The thesis says ψ_R, ψ_B are related
-by Schützenberger, so **S should be recognisable** (a one-sided Schützenberger/promotion on the
-recording tableau / ALCD). σ's irregular orbits = S's orbits (conjugate maps share cycle type),
-which is why σ looks unrecognisable on the CPP but S may be clean. **Ask Robin first** whether
-the thesis's ψ_R↔ψ_B relation is a clean S on one tableau — he flagged van Leeuwen and may
-already know the answer (he has pointed at his own thesis three times when I was about to
-reinvent — read it before fetching or reconstructing).
+**1. [DONE, Dec 2026] Build the RSK reverse optic and test the conjugacy hypothesis.**
+`rsk_optic_D` is built and validated; `sigma_inv`, `psi_R_inv`, `S_map` exist; S = ψ_R⁻¹ ∘ ψ_B
+is a permutation of ALCD(π) with cycletype(S) = cycletype(σ). Robin confirmed (Dec 2026) the
+thesis's ψ_R↔ψ_B relation is NOT a ready-made clean S on one tableau — van Leeuwen states it at
+the level of the correspondences — so it is to be found empirically (he said: search). See
+`explore_S.py` and the new SOLID bullets. The surprise: S changes the (γ,𝔡) grading (different
+depths, γ not preserved), so the target is not a grading-preserving tableau involution.
 
-**2. Identify S / σ.** Candidates to test once S is computable: one-sided evacuation / promotion
-on the ALCD; jeu-de-taquin (the local slide pattern above is a hint); a Bender–Knuth-type
-involution sequence. Look for a cyclic-sieving phenomenon on refined-weight fibres (σ acts
-cyclically on them).
+**2. [RESOLVED NEGATIVELY, Dec 2026] Is S a Schützenberger/promotion-type map? NO.**
+For π=(1,0), ALCD(1,0)ₙ ≅ P(n) (even/odd content bijection), so S is a permutation of P(n) with
+a coordinate-independent cycle type. `analysis_S_cycles.py`: the order grows fast with PRIME
+cycle lengths — a 31-cycle already at n=14 (order 1,288,980), a 34-cycle at n=15. A prime
+31-orbit kills every involution (evacuation / Schützenberger) and every small-order promotion.
+So **σ is not any bounded-order combinatorial map** — the q=1 shadow is genuinely large-order.
+Robust across profiles: π=1100 hits order 753,480 with a prime 23-cycle at weight 16; π=1010,
+111000 likewise grow. Fix(S) contains two provable families (even-part partitions = depth-0,
+and {1ⁿ}) plus 5.2.1ᵃ, then irregular sporadics (a conjectured #Fix=p(k)+⌈k/3⌉ matched k≤9 but
+is FALSE from k=10 — corrected). See hw-depth0-findings.md addendum for the full statement.
+
+**3. [THE reframed open prize — now with a concrete (q,t) handle] Identify σ's Macdonald action.**
+The large order means there is NO clean named q=1 map; the clean object lives at generic q — an
+R-matrix / intertwiner at the affine-Hecke / LLT / Koornwinder level (clause C). `macdonald_sigma.py`
+gives the first concrete handle: σ acts non-trivially on the (q,t)-weight W_c, and the deviation
+W_{σc}/W_c is an explicit, LOCAL ratio of Macdonald hooks (same local move → same ratio). So σ is
+genuinely a q=1→(q,t) object. Concrete next steps:
+Already mapped (Dec 2026, see hw-depth0-findings.md Addendum 2): the defect is nearest-neighbor
+LOCAL and CONSERVATIVE (balanced opposite moves cancel to 1), but NOT a pointwise function of the
+elementary slice-change (it depends on the neighbours — a genuine local interaction), and there
+is NO global q↔t duality (tested, false). Single-row weight = ∏(1−qⁱt)/(1−q^{i+1}).
+(a) IDENTIFY the ratio map: is W_{σc}/W_c the R-matrix matrix-coefficient / a ratio of
+Macdonald principal specializations? Tabulate the ratio as a function of the local move WITH its
+neighbours (ν,α,β)→(ν',α,β) and match it to a known Macdonald/HL structure constant. (NB: RSK and Burge are
+two 0/1 BIJECTIONS both proving the q=1 (unweighted) Borodin identity; neither refines to a
+W_c-preserving bijection — σ = their composite measures exactly that W_c-discrepancy. The
+generic-q object to find is a (q,t) transfer realisation whose two crystal limits give RSK vs
+Burge; the hook ratio is its holonomy.)
+(b) Does σ lift to a genuine (q,t) bijection — i.e. is there a weight-preserving refinement of ψ_R,
+ψ_B making σ a Macdonald symmetry? If not, the obstruction (the hook ratio) is the content.
+(c) The CSP idea is dead (orders too wild), but the hook ratios are the data a representation-
+theoretic explanation must reproduce. This is the same wall as MOVE (2) of the E₈ handover
+(`../e8/rl_HANDOVER_tits_species.md`): a type-A / cylindric q-object.
 
 **3. Pin the unique Tingley crystal** (optional, for full rigour on the negative results):
 compute each cube's genuine cylindric inversion coordinate (i,j,k) and order each colour-gap by
