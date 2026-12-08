@@ -113,11 +113,46 @@ wall at the exceptional types, which form no tower and host no species.
 
 ---
 
+## Update (Dec 2026, second session): commutor refuted; the defect is a vertex model
+
+Two steps toward naming the operator, both reproducible (`rmatrix_commutor_test.py`,
+`rmatrix_bond_analysis.py`).
+
+- **The crystal-commutor / cactus-group hypothesis is refuted — decisively, and for the reason it
+  was proposed.** The Henriques–Kamnitzer commutor σ_{B,C}: B⊗C → C⊗B *is* a crystal isomorphism
+  (the crystal category is a *coboundary* category; the commutor commutes with eᵢ,fᵢ). It fails
+  only the *braiding/hexagon* axiom — "not a braiding," not "not a morphism." Hence every
+  cactus-group element acts by crystal **automorphisms** and preserves the highest-weight set. σ
+  does the opposite: in all 11 validated Tingley realisations of CPP(1,0,0) it carries a forced
+  highest-weight element off the hw-set (e.g. ((1,1),(1,),(1,)) → ((2,),(1,),(1,)), after which e₁
+  fires). So σ is *orthogonal* to the crystal, not a symmetry within it — its defining move,
+  slice-conjugation (1,1)↔(2,), is exactly the direction eᵢ,fᵢ never touch.
+
+- **σ's Macdonald defect W_{σc}/W_c is a vertex model, and the weight table is explicit.** The
+  defect is *exactly determined by the local signature* — left slice L, the changed slice ν→ν',
+  right slice R, and the two bond orientations — a finite table of **37 vertex weights**, each a
+  ratio of Macdonald hooks (1−qᵃtᵇ). This upgrades "local + conservative, but not a pointwise
+  function of the elementary move" to the sharp statement: **pointwise in the full local
+  signature**, i.e. the weight genuinely *couples the two adjacent bonds*. That coupling (not
+  reducible to a per-slice site factor) is the defining feature of a lattice R-matrix rather than
+  a gauge. σ's per-slice action is *not* always conjugation ((3)→(2,1), (4)→(2,2) also occur), so
+  it is a neighbour-dependent reshuffle of fixed-size partitions — consistent with a vertex model,
+  not with any single clean involution.
+
+- **Ruled out: Macdonald q↔t duality is not the organizing principle.** W_{σc}(q,t) ≠ W_c(t,q)
+  (0/46), and the deviation W_{σc}(q,t)/W_c(t,q) is as complicated/neighbour-dependent as the raw
+  defect. So the open problem is squarely: **match the 37-weight vertex table to a named
+  integrable R-matrix (assign spins + a spectral parameter, test Yang–Baxter).** Candidate family:
+  the q-boson / higher-spin (q,t) vertex model of Macdonald processes (Borodin–Petrov,
+  Borodin–Wheeler), with the two bond orientations ≈ the RSK/Burge insertion branches.
+
 ## Pointers
 
 - **Code** (`planar/`, each self-validating in `main()`): `crystal.py` (optics, peel/rebuild, σ,
   σ⁻¹, S), `analysis_S_cycles.py` (q=1 large order + Fix(S)), `macdonald_sigma.py` (W_c(q,t),
   validation, the defect). `explore_S.py` (σ⁻¹∘σ = id, cycletype(S)=cycletype(σ)).
+  `rmatrix_commutor_test.py` (commutor refutation in the validated crystal),
+  `rmatrix_bond_analysis.py` (the 37-weight vertex table; q↔t-duality ruled out).
 - **Full working log**: `hw-depth0-findings.md` (q=1 crystal results + Addenda 1 & 2).
 - **Master handover**: `HANDOVER.md`. **Next-task handover**: `HANDOVER-rmatrix.md`.
 - **Thesis** (`~/git/thesis/phD/phD-files/`): chap3 conclusion (the σ question); chap1 §sec:local

@@ -5,6 +5,45 @@ local lattice operator whose q→1 shadow is σ = ψ_R ∘ ψ_B⁻¹. Read `NOTE
 the whole story; this file is just the next task, its inputs, the lead hypothesis, and the
 pitfalls. Everything is in `~/git/graphviz/planar/`.*
 
+---
+
+## UPDATE (Dec 2026, second session) — lead hypothesis REFUTED, defect pinned as a vertex model
+
+Two results this session (`rmatrix_commutor_test.py`, `rmatrix_bond_analysis.py`, both
+self-validating). They change the next task below — read this block first.
+
+1. **σ is NOT a crystal commutor / cactus-group element. The lead hypothesis is dead — for the
+   exact reason it was proposed.** The handover below argued FOR the commutor partly on the claim
+   "the commutor is not a crystal morphism." That is an **error**: the Henriques–Kamnitzer
+   commutor σ_{B,C}: B⊗C → C⊗B *is* a crystal isomorphism (the crystal category is *coboundary*;
+   σ_{B,C} commutes with eᵢ,fᵢ). What it fails is the *braiding* (hexagon) axiom, not morphism-hood.
+   Consequence: **every cactus element acts by crystal automorphisms, so it preserves the
+   highest-weight set.** σ does the opposite — it moves forced-hw elements off the hw-set
+   (reconfirmed directly in all **11** validated Tingley realisations of CPP(1,0,0); witness
+   ((1,1),(1,),(1,)) → ((2,),(1,),(1,)), after which e₁ fires). So the commutor family lives
+   *inside* the crystal; σ's defining move — slice-conjugation (1,1)↔(2,) — is *orthogonal* to it.
+
+2. **σ's Macdonald defect W_{σc}/W_c IS a vertex model — now with the explicit weight table.**
+   The defect is **exactly determined by the local signature** (left slice L, before ν, after ν',
+   right slice R, and the two bond orientations): a finite table of **37 local vertex weights**,
+   each a ratio of Macdonald hooks (1−qᵃtᵇ). This sharpens Addendum 2's "local + conservative but
+   NOT pointwise-per-move" to the precise statement: **pointwise in the full local signature** —
+   i.e. the weight genuinely *couples the two neighbouring bonds* (the defining feature of a
+   lattice vertex, not a site gauge). Table is printed by `rmatrix_bond_analysis.py`.
+
+3. **Dead end ruled out: the organizing principle is NOT Macdonald q↔t duality.** W_{σc}(q,t) ≠
+   W_c(t,q) (0/46), and the deviation W_{σc}(q,t)/W_c(t,q) is as neighbour-dependent/complicated
+   as the raw defect (varying powers of (t−1)/(q−1)). Duality does not simplify σ; the
+   vertex-weight table is the real object. (So don't re-try the duality angle.)
+
+**REFRAMED NEXT TASK:** match the 37-weight vertex table to a **named integrable R-matrix** —
+assign spins/edge-states and a spectral (rapidity) parameter to the partitions and bond
+orientations, then **test Yang–Baxter**. Natural candidate family: the q-boson / higher-spin
+(q,t) vertex model of **Macdonald processes** (Borodin–Petrov, Borodin–Wheeler), where the two
+bond orientations ≈ the two insertion branches (RSK vs Burge). If YBE holds, that *names* σ's
+operator as that R-matrix; if not, "vertex model, non-YB" is itself a precise (and publishable)
+answer. The old "route 1 / crystal commutor" below is superseded; routes 2 and 3 stand.
+
 ## The job
 
 σ is a bijection of CPP(π). At q=1 it is a large-order, structureless permutation. At generic
@@ -29,7 +68,10 @@ transfer realisation whose two crystal limits are RSK and Burge, with σ its hol
   - The defect is local + conservative, NOT pointwise in the elementary move, NO q↔t duality.
     Single-row weight W_c((m),∅) = ∏_{i<m}(1−qⁱt)/(1−q^{i+1}).
 
-## LEAD HYPOTHESIS: σ is a crystal COMMUTOR (cactus group), q=1 shadow
+## ~~LEAD HYPOTHESIS: σ is a crystal COMMUTOR (cactus group), q=1 shadow~~ — REFUTED (see UPDATE above)
+
+**Kept for the record; do not pursue.** The flaw is point 2 below: the commutor IS a crystal
+morphism (it fails the braiding axiom, not morphism-hood), so it preserves hw and σ cannot be one.
 
 This fits every known fact and should be tested first.
 - The **crystal commutor** σ_{B,C}: B⊗C → C⊗B (Henriques–Kamnitzer; Tingley's own
