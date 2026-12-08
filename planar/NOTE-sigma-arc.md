@@ -198,6 +198,50 @@ move-set, not of the weights. So the law is genuinely σ-structural; proving it 
 with naming σ, not a hook computation. Written up as Remark (scope) in `boson-backbone.tex`;
 reproducible in `rmatrix_spectral.py` VERDICT 1b.
 
+## Update (Dec 2026, fourth session): the headline cracks halfway — R(x) is the 3D R
+
+The naming question had the wrong shape, and the literature fixed it. **Petrov, "From Yang-Baxter
+to Robinson-Schensted-Knuth", arXiv:2609.18502 (Sep 2026)** (saved `refs/petrov-ybe-rsk-2609.18502.pdf`)
+gives the machine; verified in `rmatrix_3dR.py`.
+
+- **σ's R(x) is the Kuniba-Okado combinatorial 3D R, not a 2D R-matrix.** R3(a,h,c) =
+  (h+max(a−c,0), min(a,c), h+max(c−a,0)) is an involutive set-theoretic solution of the
+  **Zamolodchikov tetrahedron equation** — the right "Yang-Baxter" one dimension up. Verified:
+  involutive, conserves (a+h,h+c), and the tetrahedron equation holds 4096/4096 on {0..3}⁶.
+
+- **ψ_R is a closure of the 3D R — verified.** Petrov builds four classical objects as closures of
+  the single map R3 (which coordinate carries × open/periodic): RSK (middle-open), Schensted row
+  insertion (third-open), the combinatorial R-matrices of one-row crystals (third-periodic,
+  box-ball). His RSK toggle is **formula-identical to our `rsk_optic_U`**, confirmed numerically
+  (3117/3117). So cylindric ψ_R = the **middle-periodic closure of R3**, the cylindric sibling of
+  the box-ball R-matrix. Langer's bijection now lives in the tetrahedron world.
+
+- **The bottleneck is Burge.** Burge = column insertion is NOT one of Petrov's four closures (he
+  flags dual insertions as open). Confirmed: Burge differs from RSK on 2253/3117 cells (conjugate
+  outputs), is not a local row-toggle, not the full transpose of RSK. It needs a **dual 3D map**
+  R-bar. σ = ψ_R∘ψ_B⁻¹ is then a composite of two 3D-closures; naming R-bar (= Petrov's open
+  question) is the last step, and its integrability will descend from the tetrahedron equation.
+
+- **Burge is NOT a 3D-R closure (method-validated); the q↔t inversion = Macdonald duality ω_{q,t}.**
+  (From Petrov §2.4-§3, §6.) Correcting an intermediate guess: Burge is *not* "Model II." Model II
+  (vertical-strip encoding) still gives RSK — Petrov's RSK derivation uses the Model II weights W,W*
+  (Remark 2.10), and both give the Schur polynomial. What Burge is: column insertion = a *different*
+  weight-compatible local (3.1)-bijection than RSK's toggle (Remark 3.1), and whether it comes from
+  any YBE is Petrov's explicit open question (footnote 2 p23). Evidence leans NO: reverse-engineering
+  the per-column occupation map (a,h,c)→out gives 0 conflicts for RSK (it IS R3) but 1400 for Burge,
+  with the carrier h carrying no disambiguating information — Burge's right-cascade couples columns
+  non-locally, so it is a local *cell* rule but not a per-column 3D-R closure. Six distinct approaches
+  to a Burge 3D map all fail. — Separately and solidly: §6.3 eq (6.7), the dual Cauchy identity is
+  governed by ω_{q,t} = (q↔t)+(transpose), exactly the 3rd-session law (σ's vertex is q↔t-unitary iff
+  a conjugation/transpose move). The spectral-inversion law is the Macdonald-duality shadow, named.
+
+**Net:** "name R(x), prove Yang-Baxter" is half-done and correctly reframed. R(x) = the 3D R (named);
+YBE = tetrahedron (verified 4096/4096); ψ_R = a 3D-R closure (verified 3117/3117); q↔t inversion =
+ω_{q,t} (named). Burge is NOT a 3D closure (its cascade is non-local — evidence against Petrov's open
+Q for column insertion). The live route to fully naming σ bypasses Burge: test whether σ equals the
+combinatorial R-matrix (third-periodic closure of R3, eq 4.10) on CPP realized as ⊗ one-row crystals
+B_l^(n) — a fresh construction linking to Tingley's CPP = B_Λ × P.
+
 ## Pointers
 
 - **Code** (`planar/`, each self-validating in `main()`): `crystal.py` (optics, peel/rebuild, σ,
@@ -206,7 +250,9 @@ reproducible in `rmatrix_spectral.py` VERDICT 1b.
   `rmatrix_commutor_test.py` (commutor refutation in the validated crystal),
   `rmatrix_bond_analysis.py` (the 37-weight vertex table; q↔t-duality ruled out),
   `rmatrix_ybe.py` (the (q,t)-boson commutation [D₁,U₁]=(1−t)/(1−q); σ as change-of-resolution);
-  `rmatrix_spectral.py` (spectral inversion = q↔t; unitary ⟹ conjugation move, 0/292).
+  `rmatrix_spectral.py` (spectral inversion = q↔t; unitary ⟹ conjugation move, 0/292);
+  `rmatrix_3dR.py` (R(x) = Kuniba-Okado 3D R; tetrahedron 4096/4096; rsk_optic = R3 closure
+  3117/3117; Burge needs a dual 3D map). Ref: `refs/petrov-ybe-rsk-2609.18502.pdf`.
 - **Full working log**: `hw-depth0-findings.md` (q=1 crystal results + Addenda 1 & 2).
 - **Master handover**: `HANDOVER.md`. **Next-task handover**: `HANDOVER-rmatrix.md`.
 - **Thesis** (`~/git/thesis/phD/phD-files/`): chap3 conclusion (the σ question); chap1 §sec:local
