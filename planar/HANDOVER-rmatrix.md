@@ -36,6 +36,22 @@ self-validating). They change the next task below — read this block first.
    as the raw defect (varying powers of (t−1)/(q−1)). Duality does not simplify σ; the
    vertex-weight table is the real object. (So don't re-try the duality angle.)
 
+4. **Yang–Baxter attempt (`rmatrix_ybe.py`) — integrable backbone NAMED, full YBE not settled.**
+   - **T1 (clean, new):** the up/down Macdonald Pieri operators satisfy the **(q,t)-boson /
+     Heisenberg commutation [D₁,U₁] = (1−t)/(1−q)·Id**, uniformly on every partition (verified to
+     size 4). So the model σ lives in is integrable — the (q,t)-Borodin partition function is a
+     trace of products of these operators, and Macdonald operators commute.
+   - **T2 (clean):** σ is the **change-of-resolution of the boson Pieri product U_r D_r** — it
+     permutes the *intermediate states* of U_r D_r, with defect = ratio of their Boltzmann weights
+     φ·ψ. RSK and Burge are the two canonical resolutions; σ = RSK ∘ Burge⁻¹. (At profile (1,0) σ
+     is a within-fibre permutation of {λ : λ/μ a horizontal r-strip} on 26/30 CPP; the other 4 are
+     genuine 2-site couplings — the vertex interaction.)
+   - **Verdict:** NOT established that σ is *itself* a spectral YBE R-matrix (vs a basis-change
+     inside an integrable model). A faithful spectral test needs the **Borodin–Petrov
+     stochastic-vertex embedding** (assign a rapidity to each up/down line) — a multi-session
+     modelling task. The naive combinatorial confluence proxy is ill-posed (single-slice rewrites
+     leave the CPP variety) and proves nothing either way.
+
 **REFRAMED NEXT TASK:** match the 37-weight vertex table to a **named integrable R-matrix** —
 assign spins/edge-states and a spectral (rapidity) parameter to the partitions and bond
 orientations, then **test Yang–Baxter**. Natural candidate family: the q-boson / higher-spin
@@ -43,6 +59,14 @@ orientations, then **test Yang–Baxter**. Natural candidate family: the q-boson
 bond orientations ≈ the two insertion branches (RSK vs Burge). If YBE holds, that *names* σ's
 operator as that R-matrix; if not, "vertex model, non-YB" is itself a precise (and publishable)
 answer. The old "route 1 / crystal commutor" below is superseded; routes 2 and 3 stand.
+
+**CONCRETE FIRST STEP for next time (now that T1 names the backbone):** the Heisenberg backbone
+[D₁,U₁]=(1−t)/(1−q) means the up/down lines carry a q,t-boson. Build the Borodin–Petrov /
+Borodin–Wheeler higher-spin vertex model whose row-transfer matrices are U(x) (add h-strip,
+specialisation x) and D(y) (its dual), identify the spectral parameter as the specialisation
+ratio x/y, and show RSK = (x/y → 0) and Burge = (x/y → ∞) degenerations. Then σ = holonomy around
+that spectral line, and its R(x) is the model's R-matrix. The 37-weight table from
+`rmatrix_bond_analysis.py` is the target the R(x) must reproduce at the two frozen limits.
 
 ## The job
 

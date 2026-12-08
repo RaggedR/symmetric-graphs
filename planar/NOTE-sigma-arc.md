@@ -146,13 +146,26 @@ Two steps toward naming the operator, both reproducible (`rmatrix_commutor_test.
   the q-boson / higher-spin (q,t) vertex model of Macdonald processes (Borodin–Petrov,
   Borodin–Wheeler), with the two bond orientations ≈ the RSK/Burge insertion branches.
 
+- **Yang–Baxter attempt (`rmatrix_ybe.py`): the integrable backbone is named, full YBE not yet
+  settled.** The up/down Macdonald Pieri operators satisfy the **(q,t)-boson/Heisenberg
+  commutation [D₁,U₁] = (1−t)/(1−q)·Id** on every partition — so the model is integrable (the
+  (q,t)-Borodin partition function is a trace of commuting Macdonald operators). And σ is pinned
+  as the **change-of-resolution of the boson Pieri product U_r D_r**: it permutes the intermediate
+  states, with defect = ratio of their Boltzmann weights φ·ψ, and RSK/Burge are the two canonical
+  resolutions (σ = RSK ∘ Burge⁻¹). What is NOT yet settled is whether σ *itself* is a spectral YBE
+  R-matrix, as opposed to a basis-change living inside an integrable model; a faithful test needs
+  the Borodin–Petrov stochastic-vertex embedding (a rapidity per up/down line), a multi-session
+  build. So: backbone integrable and named; σ located precisely within it; the R-matrix itself
+  still unnamed.
+
 ## Pointers
 
 - **Code** (`planar/`, each self-validating in `main()`): `crystal.py` (optics, peel/rebuild, σ,
   σ⁻¹, S), `analysis_S_cycles.py` (q=1 large order + Fix(S)), `macdonald_sigma.py` (W_c(q,t),
   validation, the defect). `explore_S.py` (σ⁻¹∘σ = id, cycletype(S)=cycletype(σ)).
   `rmatrix_commutor_test.py` (commutor refutation in the validated crystal),
-  `rmatrix_bond_analysis.py` (the 37-weight vertex table; q↔t-duality ruled out).
+  `rmatrix_bond_analysis.py` (the 37-weight vertex table; q↔t-duality ruled out),
+  `rmatrix_ybe.py` (the (q,t)-boson commutation [D₁,U₁]=(1−t)/(1−q); σ as change-of-resolution).
 - **Full working log**: `hw-depth0-findings.md` (q=1 crystal results + Addenda 1 & 2).
 - **Master handover**: `HANDOVER.md`. **Next-task handover**: `HANDOVER-rmatrix.md`.
 - **Thesis** (`~/git/thesis/phD/phD-files/`): chap3 conclusion (the σ question); chap1 §sec:local
