@@ -254,7 +254,8 @@ B_l^(n) — a fresh construction linking to Tingley's CPP = B_Λ × P.
   `rmatrix_3dR.py` (R(x) = Kuniba-Okado 3D R; tetrahedron 4096/4096; rsk_optic = R3 closure
   3117/3117; Burge needs a dual 3D map). Ref: `refs/petrov-ybe-rsk-2609.18502.pdf`.
 - **Full working log**: `hw-depth0-findings.md` (q=1 crystal results + Addenda 1 & 2).
-- **Master handover**: `HANDOVER.md`. **Next-task handover**: `HANDOVER-rmatrix.md`.
+- **Canonical handover**: `HANDOVER-sigma.md` (current state, open threads, pitfalls). Older:
+  `HANDOVER.md` (master, q=1 crystal era), `HANDOVER-rmatrix.md` (superseded, kept for history).
 - **Thesis** (`~/git/thesis/phD/phD-files/`): chap3 conclusion (the σ question); chap1 §sec:local
   (the two optics; RSK deferred to van Leeuwen); chap2 §macdonald-pieri (φ,ψ); chap4 (q,t)-Borodin.
 - **Memory**: `[[project_planar_2d_equations]]`, `[[project_claude_conjecture_cylindric]]`,

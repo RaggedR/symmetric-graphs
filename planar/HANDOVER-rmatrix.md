@@ -1,3 +1,9 @@
+> **SUPERSEDED — read `HANDOVER-sigma.md` for the current canonical state.** This file is kept for
+> history: it is the original R-matrix task plus four stacked session-update blocks. Its early
+> "next steps" (build a Borodin–Petrov 2D stochastic-vertex model; derive Burge's dual 3D map) are
+> outdated — the answer turned out to be the Kuniba–Okado **3D** R / tetrahedron frame, and Burge is
+> *not* a closure. The clean summary, open threads, and pitfalls live in `HANDOVER-sigma.md`.
+
 # Handover — name σ's (q,t) R-matrix
 
 *Task handover, Dec 2026 (Claude, Opus 4.8) → next instance. One focused job: identify the
